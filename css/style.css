@@ -310,11 +310,22 @@ section { padding: var(--sektion) 0; }
 .option input { width: 1.4rem; height: 1.4rem; accent-color: var(--gruen-tanne); flex-shrink: 0; }
 .feld { margin-bottom: 1rem; }
 .feld label { display: block; font-weight: 600; margin-bottom: .35rem; }
-.feld input[type=text], .feld input[type=email], .feld input[type=tel], .feld select, .feld textarea {
+.feld input[type=text], .feld input[type=email], .feld input[type=tel], .feld input[type=number], .feld select, .feld textarea {
   width: 100%; min-height: 44px; padding: .6rem .75rem; font: inherit; color: var(--text-braun);
   background: var(--creme); border: 2px solid var(--text-braun); border-radius: 8px; }
 .feld input:focus-visible, .feld select:focus-visible, .feld textarea:focus-visible, .optionen input:focus-visible { outline: 3px solid var(--text-braun); outline-offset: 2px; }
-.pflicht { font-weight: 400; font-size: .9rem; }
+.stern { color: var(--fehler); font-weight: 700; margin-left: .15rem; }
+.feld input[type=number] { max-width: 8rem; }
+.feld input[type=file] { display: block; width: 100%; min-height: 44px; padding: .5rem 0; font: inherit; }
+.feld input[type=file]:focus-visible { outline: 3px solid var(--text-braun); outline-offset: 2px; }
+.feld[hidden], .anfrage-form [data-fuer][hidden] { display: none; }
+.js .fuer-hinweis { display: none; }
+.fuer-hinweis { font-weight: 400; font-size: .9rem; }
+.option-bald { color: var(--text-braun); opacity: .75; }
+.versand-hinweis { margin-top: 1rem; }
+.versand-hinweis[hidden] { display: none; }
+.hinweise { margin-top: 2rem; max-width: none; }
+.hinweise h3 { font-size: 1.05rem; margin: 1rem 0 .35rem; }
 .feld-hinweis { font-size: .9rem; margin: .35rem 0 0; }
 .fehler { color: var(--fehler); font-weight: 600; font-size: .95rem; margin: .35rem 0 0; }
 .fehler::before { content: "Fehler: "; }
@@ -326,3 +337,24 @@ section { padding: var(--sektion) 0; }
 .foto-weg { border-left: 8px solid var(--holz-eiche); padding-left: 1rem; margin-bottom: 1rem; }
 .datenschutz-hinweis { font-size: .95rem; }
 .anfrage-form .btn { cursor: pointer; font-size: 1rem; }
+
+/* ---- Produkte (Startseite + produkte.html) ---- */
+.produkt-karte img.bild-oben { object-position: 50% 30%; }
+.produkt-karte.kommt-bald { grid-column: 1 / -1; background: var(--beige); border-style: dashed; box-shadow: none; }
+.badge { display: inline-block; align-self: flex-start; flex: 0 0 auto; margin: 0 0 .5rem; padding: .2rem .7rem; border-radius: 999px; background: var(--gruen-tanne); color: var(--creme); font-weight: 600; font-size: .9rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.produkt-seite { padding: 2rem 0 var(--sektion); }
+.produkt-seite .intro { max-width: 44rem; }
+.produkt-artikel { display: grid; gap: 1.25rem; padding: 2rem 0; border-top: 1px solid var(--holz-eiche); scroll-margin-top: calc(var(--kopfhoehe) + 1rem); }
+.artikel-bilder { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .75rem; }
+.artikel-bilder figure { margin: 0; }
+.artikel-bilder img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--holz-hell); }
+.artikel-bilder img.hoch { aspect-ratio: 3 / 4; object-position: 50% 30%; }
+.artikel-bilder figcaption { font-size: .85rem; margin-top: .35rem; }
+.fakten { margin: 0 0 1rem; }
+.fakten dt { font-weight: 600; margin-top: .6rem; }
+.fakten dd { margin: 0; }
+.quelle { font-size: .85rem; }
+@media (min-width: 900px) {
+  .produkt-artikel { grid-template-columns: 2fr 3fr; gap: 2.5rem; align-items: start; }
+}

@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Almwirt Artelier – CNC-Holzprodukte aus Bad Aussee</title>
-  <meta name="description" content="CNC-gefräste Holzprodukte aus Bad Aussee im Ausseerland (Steiermark): Bilderrahmen, Trophäen, Andenken und Hochzeitsartikel – auch nach Maß.">
+  <meta name="description" content="CNC-gefräste Holzstücke aus Bad Aussee im Ausseerland (Steiermark): Relief-Bilder nach Ihrem Foto, Magneten, Jesuskreuze und Engel – auch nach Maß.">
   <!-- TEST-VERSION: vor Livegang "noindex" entfernen und canonical, og:url, og:image (1200×630) mit echter Domain ergänzen – siehe README, Checkliste -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#2C5F4A">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="de_AT">
   <meta property="og:site_name" content="Almwirt Artelier">
   <meta property="og:title" content="Almwirt Artelier – CNC-Holzprodukte aus Bad Aussee">
-  <meta property="og:description" content="CNC-gefräste Holzprodukte aus Bad Aussee im Ausseerland (Steiermark): Bilderrahmen, Trophäen, Andenken und Hochzeitsartikel – auch nach Maß.">
+  <meta property="og:description" content="CNC-gefräste Holzstücke aus Bad Aussee im Ausseerland (Steiermark): Relief-Bilder nach Ihrem Foto, Magneten, Jesuskreuze und Engel – auch nach Maß.">
   <!-- Livegang (nach Domain-Entscheidung, siehe README): <link rel="canonical" href="https://DOMAIN/">, <meta property="og:url" content="https://DOMAIN/…">, <meta property="og:image" content="https://DOMAIN/img/og-image.jpg"> (1200×630, liegt bereit), <meta name="twitter:card" content="summary_large_image"> -->
   <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/lora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
     "@type": "LocalBusiness",
     "name": "Almwirt Artelier",
     "telephone": "+436606534223",
-    "email": "koeberl.mar@gmail.com",
+    "email": "artelier@almwirt.at",
     "description": "CNC-gefräste Holzprodukte aus Bad Aussee im Ausseerland (Steirisches Salzkammergut).",
     "address": {
       "@type": "PostalAddress",
@@ -47,15 +47,16 @@
 
   <header class="site-header">
     <div class="container header-inner">
+      <!-- LOGO-SLOT: Freigegebenes Logo hier einsetzen (z. B. img/logo.svg, Höhe ca. 2rem, alt="" weil der Name daneben steht) und favicon.svg ersetzen. Stand 15.12.2026: noch kein freigegebenes Logo, Vorschläge kommen vom Design-Bot. -->
       <a class="logo" href="./" aria-current="page">
-        <img src="favicon.svg" alt="" width="32" height="32">Almwirt Artelier
+        <img class="logo-bild" src="favicon.svg" alt="" width="32" height="32">Almwirt Artelier
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü">
         <span></span><span></span><span></span>
       </button>
       <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
         <ul>
-          <li><a href="./#produkte">Produkte</a></li>
+          <li><a href="produkte.html">Produkte</a></li>
           <li><a href="./#handwerk">Handwerk</a></li>
           <li><a href="./#ueber-uns">Über uns</a></li>
           <li><a href="./#kontakt">Kontakt</a></li>
@@ -67,12 +68,12 @@
 
   <main id="inhalt" tabindex="-1">
     <section class="hero" aria-labelledby="hero-titel">
-      <img class="hero-bild" src="img/hero.svg" alt="" width="1600" height="900" fetchpriority="high">
+      <img class="hero-bild" src="img/hero-marktstand-800w.webp" srcset="img/hero-marktstand-800w.webp 800w, img/hero-marktstand-1200w.webp 1200w, img/hero-marktstand-1600w.webp 1600w, img/hero-marktstand-2000w.webp 2000w" sizes="100vw" alt="" width="800" height="451" fetchpriority="high">
       <div class="container">
         <div class="hero-text">
           <p class="eyebrow"><span class="eb-kurz">Bad Aussee · Ausseerland</span><span class="eb-lang">Werkstatt in Bad Aussee · Ausseerland</span></p>
           <h1 id="hero-titel">Ihr Wunschstück aus Holz – gefräst in Bad Aussee</h1>
-          <p>Bilderrahmen, Pokale, Andenken und Hochzeitsstücke aus unserer Werkstatt im Ausseerland – ganz nach Ihren Wünschen.</p>
+          <p>Relief-Bilder nach Ihrem Foto, Magneten mit Motiven aus dem Salzkammergut, Jesuskreuze und Engel – aus unserer Werkstatt im Ausseerland, ganz nach Ihren Wünschen.</p>
           <div class="button-gruppe">
             <a class="btn btn-primary" href="anfrage.html">Wunschstück anfragen</a>
             <a class="btn btn-secondary" href="#produkte">Unsere Holzstücke</a>
@@ -95,43 +96,49 @@
         <p class="sektion-intro">Eine Auswahl aus der Werkstatt im Ausseerland – jedes Stück fertigen wir nach Ihren Wünschen.</p>
         <!-- ERWEITERUNG: Shop/Zahlung – hier später Preise und Kauf-/Zahlungslink je Produktkarte (docs/ERWEITERUNG.md) -->
         <div class="produkt-grid">
-          <!-- TODO Inhaber bestätigt Rubriken (Bilderrahmen, Trophäen & Pokale, Andenken Ausseerland, Hochzeit) -->
+          <!-- Produkte laut Inhaber (15.12.2026): Magneten, Relief-Bild, Jesuskreuz, Engel, Trophäen (kommt bald). Texte nur aus Instagram-Beiträgen @almwirtartelier und dem Tally-Bestellformular; Details auf produkte.html. Fotos: Design-Bot, produktbilder/manifest.md -->
           <article class="produkt-karte">
-            <img src="img/produkt-bilderrahmen.svg" alt="Illustration eines Bilderrahmens aus Holz" loading="lazy" width="800" height="600">
+            <img src="img/magnet-hallstatt-800w.webp" srcset="img/magnet-hallstatt-480w.webp 480w, img/magnet-hallstatt-800w.webp 800w, img/magnet-hallstatt-1200w.webp 1200w" sizes="(min-width: 1200px) 270px, (min-width: 600px) 50vw, 100vw" alt="Holzmagnet mit gefrästem Hallstatt-Schriftzug, Dorfansicht mit Kirchturm und Jahreszahl 2026" loading="lazy" width="800" height="600">
             <div class="karte-inhalt">
-              <h3>Bilderrahmen</h3>
-              <p>Ihr schönstes Foto verdient einen Rahmen aus Holz. Wir fräsen ihn in Ihrem Format.</p>
-              <a class="karte-link" href="anfrage.html?produkt=bilderrahmen">Rahmen anfragen <span aria-hidden="true">→</span></a>
+              <h3>Magneten</h3>
+              <p>Souvenir-Magneten aus Holz mit Motiven aus dem Salzkammergut – etwa Hallstatt, Bad Aussee, Altaussee, Grundlsee und Gmunden.</p>
+              <a class="karte-link" href="produkte.html#magneten">Mehr zu den Magneten <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="produkt-karte">
-            <img src="img/produkt-trophaee.svg" alt="Illustration eines Pokals auf einem Holzsockel" loading="lazy" width="800" height="600">
+            <img src="img/relief-esel-800w.webp" srcset="img/relief-esel-480w.webp 480w, img/relief-esel-800w.webp 800w, img/relief-esel-1200w.webp 1200w" sizes="(min-width: 1200px) 270px, (min-width: 600px) 50vw, 100vw" alt="Helles Holzrelief eines Esels mit dem Namen „Susi“, auf einer kleinen Staffelei" loading="lazy" width="800" height="1094">
             <div class="karte-inhalt">
+              <h3>Relief-Bild</h3>
+              <p>Aus Ihrem Foto wird ein Holzrelief – ein Geschenk zur Hochzeit oder für einen besonderen Anlass.</p>
+              <a class="karte-link" href="produkte.html#relief">Mehr zum Relief-Bild <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="produkt-karte">
+            <img class="bild-oben" src="img/jesuskreuz-800w.webp" srcset="img/jesuskreuz-480w.webp 480w, img/jesuskreuz-800w.webp 800w" sizes="(min-width: 1200px) 270px, (min-width: 600px) 50vw, 100vw" alt="Jesuskreuz aus hellem Holz mit gefräster Christusfigur und INRI-Tafel" loading="lazy" width="800" height="1067">
+            <div class="karte-inhalt">
+              <h3>Jesuskreuz</h3>
+              <p>Jesuskreuze aus Fichte oder Lärche, 30 × 20 cm. Andere Größe oder Ausrichtung? Auf Wunsch machbar.</p>
+              <a class="karte-link" href="produkte.html#jesuskreuz">Mehr zum Jesuskreuz <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="produkt-karte">
+            <img src="img/produkt-engel.svg" alt="Platzhalter-Illustration eines Engels aus Holz" loading="lazy" width="800" height="600">
+            <div class="karte-inhalt">
+              <h3>Engel</h3>
+              <p>Engel aus Holz aus unserer Werkstatt. <span class="platzhalter">[PLATZHALTER: Text, Maße und Foto vom Inhaber]</span></p>
+              <a class="karte-link" href="produkte.html#engel">Mehr zum Engel <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="produkt-karte kommt-bald">
+            <div class="karte-inhalt">
+              <p class="badge">Kommt bald</p>
               <h3>Trophäen &amp; Pokale</h3>
-              <p>Für Siege, Jubiläen und große Momente: Auszeichnungen aus Holz mit Ihrer Beschriftung – für Verein, Wettbewerb oder Feier.</p>
-              <a class="karte-link" href="anfrage.html?produkt=trophaee">Trophäen anfragen <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="produkt-karte">
-            <img src="img/produkt-andenken.svg" alt="Illustration eines Holzmagneten mit Bergmotiv" loading="lazy" width="800" height="600">
-            <div class="karte-inhalt">
-              <h3>Andenken Ausseerland</h3>
-              <p>Ein Stück Ausseerland zum Mitnehmen oder Verschenken: Magnete und Souvenirs mit Motiven aus unserer Heimat.</p>
-              <!-- OFFEN – Inhaber bestätigen: konkrete Motive (z. B. Berge, See, Narzisse) -->
-              <a class="karte-link" href="anfrage.html?produkt=andenken">Andenken anfragen <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="produkt-karte">
-            <img src="img/produkt-hochzeit.svg" alt="Illustration eines Holzherzens mit den Beispielnamen Anna und Jonas" loading="lazy" width="800" height="600">
-            <div class="karte-inhalt">
-              <h3>Hochzeit</h3>
-              <p>Damit der schönste Tag bleibt: Hochzeitsartikel aus Holz mit Namen und Datum, gefräst nach Ihren Wünschen.</p>
-              <a class="karte-link" href="anfrage.html?produkt=hochzeit">Hochzeit anfragen <span aria-hidden="true">→</span></a>
+              <p>Auszeichnungen aus Holz für Verein, Wettbewerb oder Feier – bald im Angebot. Noch nicht anfragbar. <span class="platzhalter">[PLATZHALTER: Text vom Inhaber]</span></p>
             </div>
           </article>
         </div>
-        <p class="hinweis-klein">Etwas anderes im Kopf? <a href="anfrage.html?produkt=sonder">Sonderanfertigung oder Wunschmaß anfragen</a></p>
-        <p class="hinweis-klein">Preise nennen wir im Angebot. Die Abbildungen sind Platzhalter-Illustrationen und werden durch Fotos der echten Stücke ersetzt. Die Rubriken sind vorläufig (Inhaber bestätigt).</p>
+        <p class="hinweis-klein">Etwas anderes im Kopf? <a href="anfrage.html?produkt=sonder">Sonderanfertigung anfragen</a></p>
+        <p class="hinweis-klein">Fotos: Stücke aus unserer Werkstatt (auch auf Instagram: <a href="https://www.instagram.com/almwirtartelier/" rel="noopener">@almwirtartelier</a>). Der Engel zeigt noch eine Platzhalter-Illustration.</p>
       </div>
     </section>
 
@@ -140,24 +147,20 @@
       <div class="container">
         <h2 id="ablauf-titel">So läuft Ihre Anfrage ab</h2>
         <ol class="schritte">
-          <li><span class="schritt-nr" aria-hidden="true">1</span><div><h3>Produkt wählen</h3><p>Bilderrahmen, Trophäe, Andenken, Hochzeitsartikel oder eine Sonderanfertigung.</p></div></li>
-          <li><span class="schritt-nr" aria-hidden="true">2</span><div><h3>Maße, Holz und Finish</h3><p>Teilen Sie uns Größe, Holzart und Oberfläche mit – oder lassen Sie sich beraten.</p></div></li>
-          <li><span class="schritt-nr" aria-hidden="true">3</span><div><h3>Text, Foto und Kontakt</h3><p>Gravurtext oder Foto-Vorlage dazu, ein paar Kontaktdaten – fertig.</p></div></li>
+          <li><span class="schritt-nr" aria-hidden="true">1</span><div><h3>Produkt wählen</h3><p>Relief-Bild, Magneten, Jesuskreuz, Engel oder eine Sonderanfertigung.</p></div></li>
+          <li><span class="schritt-nr" aria-hidden="true">2</span><div><h3>Größe, Holz und Oberfläche</h3><p>Je nach Stück wählen Sie Größe, Holzart und Oberfläche – oder lassen sich beraten.</p></div></li>
+          <li><span class="schritt-nr" aria-hidden="true">3</span><div><h3>Text, Bild und Kontakt</h3><p>Wunschtext oder Foto-Vorlage dazu, ein paar Kontaktdaten – fertig.</p></div></li>
         </ol>
-        <p class="ablauf-text">Die Anfrage ist unverbindlich: Sie erhalten ein Angebot per E-Mail. Ein Vertrag entsteht erst, wenn wir Ihren Auftrag bestätigen. <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Ablauf und Antwortzeit]</span></p>
-        <div class="hinweisbox" role="note" aria-labelledby="hb-titel">
-          <h3 id="hb-titel">Gut zu wissen: Rücktritt und Sonderanfertigungen</h3>
-          <p>Stücke, die wir nach Ihren Vorgaben anfertigen – etwa mit Gravur, Ihrem Foto oder Ihrem Wunschtext – sind einmalig für Sie gemacht. Dafür gibt es gesetzlich kein Rücktrittsrecht (§ 18 Abs. 1 Z 3 FAGG).</p>
-          <p>Bei Standardartikeln ohne Personalisierung können Sie innerhalb von 14 Tagen nach Erhalt zurücktreten. <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Gibt es Standardartikel? Text rechtlich prüfen; Link auf die Widerruf-Seite erst, wenn sie veröffentlicht ist]</span></p>
-        </div>
+        <p class="ablauf-text">Die Anfrage ist unverbindlich: Innerhalb von 2 Werktagen melden wir uns per E-Mail – je nach Stück mit Angebot oder einer digitalen Vorschau. Ein Vertrag entsteht erst, wenn wir Ihren Auftrag bestätigen.</p>
+        <p class="ablauf-text">Zahlung, Versand und Rücktritt: siehe <a href="anfrage.html#hinweise">Weitere Hinweise</a>.</p>
         <p class="ablauf-cta"><a class="btn btn-primary" href="anfrage.html">Anfrage starten</a></p>
-        <p class="hinweis-klein">Die Anfrage öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht – es ist kein Online-Shop und es wird nichts bezahlt.</p>
+        <p class="hinweis-klein">Kein Online-Shop: Mit der Anfrage wird nichts bezahlt.</p>
       </div>
     </section>
 
     <section class="handwerk" id="handwerk" aria-labelledby="handwerk-titel">
       <div class="container zwei-spalten">
-        <img src="img/werkstatt-cnc.svg" alt="Illustration einer CNC-Fräse, die ein Holzbrett bearbeitet" loading="lazy" width="800" height="600">
+        <img src="img/werkstatt-800w.webp" srcset="img/werkstatt-480w.webp 480w, img/werkstatt-800w.webp 800w, img/werkstatt-1200w.webp 1200w, img/werkstatt-1600w.webp 1600w" sizes="(min-width: 900px) 540px, 100vw" alt="Werkstatt mit langem Holzbrett auf der Werkbank, in das der Schriftzug „Almwirt Artelier“ mit Ranke gefräst ist, Späne am Boden" loading="lazy" width="800" height="451">
         <div>
           <h2 id="handwerk-titel">Handwerk und CNC-Technik aus Bad Aussee</h2>
           <p>In unserer Werkstatt in Bad Aussee, mitten im Steirischen Salzkammergut, übersetzen wir Ihre Idee in eine CNC-gefräste Form – genau, sauber und in Ihrem Maß. <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Danach schleifen und ölen wir jedes Stück von Hand – nur wenn zutreffend]</span></p>
@@ -195,7 +198,7 @@
         <p>Erzählen Sie uns, was Sie sich vorstellen. Wir melden uns mit einem Angebot.</p>
         <!-- ERWEITERUNG: Tally/Formular – Ziel des Buttons später ggf. auf externes Formular ändern (docs/ERWEITERUNG.md) -->
         <a class="btn btn-holz" href="anfrage.html">Wunschstück anfragen</a>
-        <p class="hinweis-klein">Oder direkt per E-Mail: <a href="mailto:koeberl.mar@gmail.com">koeberl.mar@gmail.com</a> </p>
+        <p class="hinweis-klein">Oder direkt per E-Mail: <a href="mailto:artelier@almwirt.at">artelier@almwirt.at</a> </p>
         <p class="hinweis-klein">Unverbindlich – ein Vertrag entsteht erst mit unserer Auftragsbestätigung. Wie wir mit Ihren Angaben umgehen, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </div>
     </section>
@@ -209,13 +212,14 @@
           Almwirt Artelier<br>
           Alte Salzstraße 4<br>
           8990 Bad Aussee, Steiermark, Österreich<br>
-          <a href="mailto:koeberl.mar@gmail.com">koeberl.mar@gmail.com</a>
+          <a href="mailto:artelier@almwirt.at">artelier@almwirt.at</a><br>
+          <a href="tel:+436606534223">+43&nbsp;660&nbsp;6534223</a>
         </address>
       </div>
       <div>
         <h2>Seiten</h2>
         <ul>
-          <li><a href="./#produkte">Produkte</a></li>
+          <li><a href="produkte.html">Produkte</a></li>
           <li><a href="./#handwerk">Handwerk</a></li>
           <li><a href="./#ueber-uns">Über uns</a></li>
           <li><a href="./#kontakt">Kontakt</a></li>
@@ -228,6 +232,7 @@
         <ul>
           <li><a href="impressum.html">Impressum</a></li>
           <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="anfrage.html#hinweise">Weitere Hinweise</a></li>
         </ul>
       </div>
     </div>

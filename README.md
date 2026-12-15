@@ -6,14 +6,15 @@ Statische Website (HTML/CSS, minimal JavaScript) für **Almwirt Artelier**, Bad 
 
 ```
 index.html          Startseite (Hero, Produkte, Anfrage-Ablauf, Handwerk, Über uns, Kontakt-Band)
-anfrage.html        Anfrage-Formular (Vorbereitung ohne Server, öffnet das Mailprogramm)
+anfrage.html        Anfrage-Formular (POST an Formular-Dienst, noch nicht eingerichtet) + „Weitere Hinweise“ (#hinweise)
+produkte.html       Produktseite: Magneten, Relief-Bild, Jesuskreuz, Engel, Sonderanfertigung, Trophäen (kommt bald)
 impressum.html      Impressum/Offenlegung (Vorlage)
 datenschutz.html    Datenschutzerklärung (Vorlage)
 404.html            Fehlerseite (GitHub Pages liefert sie automatisch)
 css/style.css       gemeinsames Stylesheet (inkl. Formular und Druck-CSS)
 js/app.js           Mobile-Menü + Formular-Validierung (CSP-sicher, ohne Inline-Skripte)
 fonts/              Lora 700, Nunito Sans 400/600 (woff2) + OFL-Lizenztexte
-img/                SVG-Platzhalter, og-image.jpg (bereit, noch nicht eingebunden)
+img/                Produktfotos (WebP, srcset 480–2000 px, vom Design-Bot), SVG-Platzhalter (Engel), og-image.jpg
 robots.txt          Disallow all (Testversion)
 .nojekyll           schaltet Jekyll auf GitHub Pages ab
 tools/set-contact.sh  (nur im Arbeitsordner, nicht im Repo) setzt E-Mail/Telefon/Straße/Domain zentral und entfernt die Platzhalter-Markierungen
@@ -83,3 +84,22 @@ Formularweg (Mailto wie jetzt, Tally-Link oder eigener Endpunkt), Zahlung/Shop (
 ## Lizenzen
 
 Siehe `LICENSES.md` (Schriften: SIL OFL 1.1).
+
+
+## Anfrageformular – Versand einrichten
+
+Das Formular (anfrage.html) sendet per normalem POST (`multipart/form-data`, inkl. Bild-Upload) an **eine** URL im Attribut `data-endpoint` des `<form>`. Solange es leer ist, zeigt der Senden-Knopf einen freundlichen Hinweis mit E-Mail (artelier@almwirt.at) und Telefon; es wird nichts übertragen. Kein Mailprogramm mehr.
+
+Einrichten (3 Schritte): 1. `data-endpoint="https://…"` setzen. 2. In der CSP von anfrage.html `form-action 'none'` durch genau diesen Ursprung ersetzen (z. B. `form-action https://formspree.io`). 3. Optional `action="…"` setzen, damit es auch ohne JavaScript sendet. Datenschutzerklärung Abschnitt 5 ergänzen.
+
+| Option | Was der Inhaber liefern/entscheiden muss | Hinweise |
+|---|---|---|
+| Tally (bestehendes Formular tally.so/r/9NqkOK) | nichts Neues – nur entscheiden: Link/Weiterleitung statt eigenem Formular | Tally nimmt keine fremden POSTs an; Einbettung bräuchte Tally-Skript (CSP-Ausnahme). Einfachste Variante: Button „Zum Bestellformular“ |
+| Formspree | Konto anlegen, Formular-ID (URL https://formspree.io/f/…), Ziel-E-Mail bestätigen | Datei-Uploads nur in bezahlten Tarifen; Server in den USA (DSGVO: AVV/SCC prüfen) |
+| Web3Forms | Access Key (kostenlos per E-Mail), Ziel-E-Mail | Uploads nur in bezahlten Tarifen; Access Key als verstecktes Feld `access_key` |
+| Eigener Server/Hoster (z. B. PHP beim Webhoster) | Hoster/Domain, Ziel-Postfach | volle Kontrolle, EU-Hosting möglich, Spam-Schutz (Honeypot) selbst bauen |
+
+Produktabhängige Felder: `data-fuer="relief magneten jesuskreuz engel sonder"` an jedem Feld; js/app.js blendet unpassende Felder aus und deaktiviert sie (werden nicht mitgesendet).
+
+## Logo
+Im Header jeder Seite steht ein Kommentar `LOGO-SLOT`. Das freigegebene Logo dort als `img/logo.svg` (Klasse `logo-bild`) einsetzen und `favicon.svg` ersetzen. Stand 15.12.2026: kein freigegebenes Logo.

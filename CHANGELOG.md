@@ -1,5 +1,13 @@
 # Changelog
 
+## Runde 5 (Inhaber-Feedback, 15.12.2026)
+- E-Mail überall artelier@almwirt.at (Footer mit Telefon), UID aus dem Bestellformular im Impressum.
+- Produkte laut Inhaber: Magneten, Relief-Bild, Jesuskreuz, Engel; Trophäen & Pokale „Kommt bald“; Bilderrahmen entfernt. Neue Seite produkte.html mit Angaben aus Instagram und Tally-Formular.
+- Echte Fotos (Design-Bot) mit srcset: Hero Marktstand, Werkstatt, Produktkarten.
+- Anfrageformular neu: nur Stern * für Pflichtfelder, produktabhängige Felder (Größe/Holz/Oberfläche), Holz Fichte/Lärche, Oberflächen wie im Tally-Formular, Motivliste Magneten, Bild-Upload, Senden per POST an konfigurierbaren Endpunkt (noch leer → Hinweis mit E-Mail/Telefon), kein Mailprogramm mehr.
+- „Weitere Hinweise“ (Antwort, Zahlung, Versand, Rücktritt) auf anfrage.html#hinweise, im Footer verlinkt.
+- LOGO-SLOT im Header vorbereitet.
+
 ## Runde 4 (Design-Review, Dezember 2026)
 - Vertrauensleiste: „Versand immer inklusive“ nur noch als HTML-Kommentar (OFFEN), Leiste einzeilig pro Punkt.
 - JSON-LD ohne Platzhalter-E-Mail/-Straße (Ergänzung vor Livegang vermerkt).
