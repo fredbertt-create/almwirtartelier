@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Anfrage – Almwirt Artelier</title>
-  <meta name="description" content="Unverbindliche Anfrage für Relief-Bilder, Magneten, Jesuskreuze, Engel und Sonderanfertigungen aus Holz – Almwirt Artelier, Bad Aussee">
+  <meta name="description" content="Unverbindliche Anfrage für Relief-Bilder, Magneten, Jesuskreuze, Engel, Trophäen und Sonderanfertigungen aus Holz – Almwirt Artelier, Bad Aussee">
   <!-- TEST-VERSION: vor Livegang "noindex" entfernen und canonical, og:url, og:image (1200×630) mit echter Domain ergänzen – siehe README, Checkliste -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#2C5F4A">
@@ -37,7 +37,7 @@
         <ul>
           <li><a href="produkte.html">Produkte</a></li>
           <li><a href="./#handwerk">Handwerk</a></li>
-          <li><a href="./#ueber-uns">Über uns</a></li>
+          <li><a href="./#ueber-mich">Über mich</a></li>
           <li><a href="./#kontakt">Kontakt</a></li>
           <li><a href="anfrage.html" aria-current="page">Anfrage</a></li>
         </ul>
@@ -46,132 +46,311 @@
   </header>
 
   <main id="inhalt" tabindex="-1">
-    <div class="seite-kopf"><div class="container"><h1>Ihr Wunschstück anfragen</h1></div></div>
+    <div class="seite-kopf"><div class="container"><h1>Dein Wunschstück anfragen</h1></div></div>
     <div class="anfrage"><div class="container">
       <div class="warnbox" role="note">
-        <p><strong>Testseite.</strong> Das Senden über dieses Formular wird gerade eingerichtet. Bis dahin erreichen Sie uns per E-Mail an <a href="mailto:artelier@almwirt.at">artelier@almwirt.at</a> oder telefonisch unter <a href="tel:+436606534223">+43&nbsp;660&nbsp;6534223</a>.</p>
+        <p><strong>Testseite.</strong> Das Senden über dieses Formular wird gerade eingerichtet. Bis dahin erreichst du mich per E-Mail an <a href="mailto:artelier@almwirt.at">artelier@almwirt.at</a> oder telefonisch unter <a href="tel:+436606534223">+43&nbsp;660&nbsp;6534223</a>.</p>
       </div>
-      <p class="intro">In drei kurzen Schritten sagen Sie uns, was Sie sich vorstellen. Innerhalb von 2 Werktagen melden wir uns per E-Mail – je nach Stück mit Angebot oder einer digitalen Vorschau. Die Anfrage ist unverbindlich: Ein Vertrag entsteht erst, wenn wir Ihren Auftrag bestätigen.</p>
+      <p class="intro">In drei kurzen Schritten sagst du mir, was du dir vorstellst – gern auch mehrere Stücke auf einmal. Innerhalb von 2 Werktagen melde ich mich per E-Mail, je nach Stück mit Angebot oder einer digitalen Vorschau. Die Anfrage ist unverbindlich: Ein Vertrag entsteht erst, wenn ich deinen Auftrag bestätige.</p>
 
-      <noscript><p class="warnbox">Ohne JavaScript sehen Sie alle Felder für alle Produkte. Senden ist derzeit nur per E-Mail an <a href="mailto:artelier@almwirt.at">artelier@almwirt.at</a> möglich.</p></noscript>
+      <noscript><p class="warnbox">Ohne JavaScript siehst du die Felder für alle Produkte – füll einfach die aus, die du brauchst. Senden ist derzeit nur per E-Mail an <a href="mailto:artelier@almwirt.at">artelier@almwirt.at</a> möglich.</p></noscript>
 
       <!-- FORM-ENDPOINT: Das Formular sendet per POST (multipart/form-data, inkl. Bild-Upload) an die URL in data-endpoint.
            Leer = Versand noch nicht eingerichtet: Beim Absenden erscheint ein freundlicher Hinweis mit E-Mail und Telefon.
-           Beim Einrichten: (1) data-endpoint="https://…" setzen, (2) in der CSP dieser Seite form-action 'none' durch genau diesen Ursprung ersetzen
-           (z. B. form-action https://formspree.io), (3) optional zusätzlich action="…" setzen, damit es auch ohne JavaScript sendet.
-           Optionen und was der Inhaber liefern muss: README.md, Abschnitt „Anfrageformular“. -->
+           Beim Einrichten: (1) data-endpoint="https://…" setzen, (2) in der CSP dieser Seite form-action 'none' durch genau diesen Ursprung ersetzen,
+           (3) optional zusätzlich action="…" setzen, damit es auch ohne JavaScript sendet. Details: README.md, „Anfrageformular – Versand einrichten“.
+           Feldnamen je Produkt mit Präfix (relief_, magneten_, jesuskreuz_, engel_, trophaee_, sonder_), damit jede Anfrage eindeutig bleibt. -->
       <form class="anfrage-form" id="anfrage-form" method="post" enctype="multipart/form-data" novalidate data-endpoint="">
         <p class="sr-only">Mit * markierte Felder sind Pflichtfelder.</p>
         <p id="fehler-summary" class="fehler-summary" role="alert" tabindex="-1" hidden></p>
 
-        <fieldset>
-          <legend id="l-produkt">1 von 3 – Was darf es sein? <span class="stern" aria-hidden="true">*</span></legend>
-          <div class="optionen" role="radiogroup" aria-labelledby="l-produkt" aria-required="true" id="produkt-gruppe" data-fehler="Bitte wählen Sie ein Produkt, damit wir Ihre Anfrage richtig zuordnen können.">
-            <label class="option"><input type="radio" name="produkt" value="Relief-Bild" id="p-relief" data-key="relief"> Relief-Bild (nach Ihrem Foto, z. B. als Hochzeitsgeschenk)</label>
-            <label class="option"><input type="radio" name="produkt" value="Magneten" id="p-magneten" data-key="magneten"> Magneten (Motive aus dem Salzkammergut)</label>
-            <label class="option"><input type="radio" name="produkt" value="Jesuskreuz" id="p-jesuskreuz" data-key="jesuskreuz"> Jesuskreuz</label>
-            <label class="option"><input type="radio" name="produkt" value="Engel" id="p-engel" data-key="engel"> Engel</label>
-            <label class="option"><input type="radio" name="produkt" value="Sonderanfertigung" id="p-sonder" data-key="sonder"> Sonderanfertigung (Ihre eigene Idee)</label>
-            <label class="option option-bald"><input type="radio" name="produkt" value="Trophäe / Pokal" id="p-trophaee" disabled> Trophäe / Pokal – kommt bald</label>
+        <fieldset id="produkt-gruppe" aria-describedby="h-produkte" data-fehler="Bitte wähle mindestens ein Produkt, damit ich deine Anfrage richtig zuordnen kann.">
+          <legend>1 von 3 – Was darf es sein? <span class="stern" aria-hidden="true">*</span></legend>
+          <p class="feld-hinweis" id="h-produkte">Mehrfachauswahl möglich – zu jedem gewählten Stück erscheinen unten die passenden Angaben.</p>
+          <div class="produkt-wahl">
+            <label class="produkt-option"><input type="checkbox" name="produkte[]" value="Relief-Bild" id="p-relief" data-key="relief"><span class="produkt-option-text"><span class="produkt-option-name">Relief-Bild</span> <span class="produkt-option-info">nach deinem Foto – z. B. zur Hochzeit</span></span></label>
+            <label class="produkt-option"><input type="checkbox" name="produkte[]" value="Magneten" id="p-magneten" data-key="magneten"><span class="produkt-option-text"><span class="produkt-option-name">Magneten</span> <span class="produkt-option-info">Motive aus dem Salzkammergut</span></span></label>
+            <label class="produkt-option"><input type="checkbox" name="produkte[]" value="Jesuskreuz" id="p-jesuskreuz" data-key="jesuskreuz"><span class="produkt-option-text"><span class="produkt-option-name">Jesuskreuz</span> <span class="produkt-option-info">Fichte oder Lärche</span></span></label>
+            <label class="produkt-option"><input type="checkbox" name="produkte[]" value="Engel" id="p-engel" data-key="engel"><span class="produkt-option-text"><span class="produkt-option-name">Engel</span> <span class="produkt-option-info">aus Holz</span></span></label>
+            <label class="produkt-option"><input type="checkbox" name="produkte[]" value="Trophäe / Pokal" id="p-trophaee" data-key="trophaee"><span class="produkt-option-text"><span class="produkt-option-name">Trophäe / Pokal</span> <span class="produkt-option-info">kommt bald – gern anfragen</span></span></label>
+            <label class="produkt-option"><input type="checkbox" name="produkte[]" value="Sonderanfertigung" id="p-sonder" data-key="sonder"><span class="produkt-option-text"><span class="produkt-option-name">Sonderanfertigung</span> <span class="produkt-option-info">deine eigene Idee</span></span></label>
           </div>
           <p class="fehler" id="e-produkt" hidden></p>
         </fieldset>
 
         <fieldset>
-          <legend>2 von 3 – Details zu Ihrem Stück</legend>
-          <p class="feld-hinweis" id="details-leer" hidden>Wählen Sie oben ein Produkt – dann erscheinen hier die passenden Angaben.</p>
-          <!-- Produktabhängige Felder: data-fuer = Produkt-Schlüssel (relief, magneten, jesuskreuz, engel, sonder). js/app.js blendet nicht passende Felder aus und deaktiviert sie (werden dann nicht mitgesendet). Ohne JavaScript ist alles sichtbar. -->
-          <div class="feld" data-fuer="relief">
-            <label for="groesse">Größe <span class="fuer-hinweis">(Relief-Bild)</span></label>
-            <select id="groesse" name="groesse"><option value="">Bitte wählen</option><option>18 × 12 cm</option><option>27 × 18 cm</option><option>36 × 24 cm</option><option>Beratung gewünscht</option></select>
-          </div>
-          <div class="feld" data-fuer="jesuskreuz engel sonder">
-            <label for="wunschmass">Größe in cm <span class="fuer-hinweis">(Jesuskreuz, Engel, Sonderanfertigung)</span></label>
-            <input id="wunschmass" name="wunschmass" type="text" aria-describedby="h-wunschmass" data-fehler="Bitte geben Sie das Maß so an: Breite × Höhe in cm, zum Beispiel 30 × 20.">
-            <p class="feld-hinweis" id="h-wunschmass">Breite × Höhe, zum Beispiel 30 × 20. Das Jesuskreuz gibt es in 30 × 20 cm, andere Größen auf Wunsch.</p>
-            <p class="fehler" id="e-wunschmass" hidden></p>
-          </div>
-          <div class="feld" data-fuer="relief jesuskreuz engel">
-            <label for="holz">Holzart <span class="fuer-hinweis">(Relief-Bild, Jesuskreuz, Engel)</span></label>
-            <select id="holz" name="holz" aria-describedby="h-holz"><option value="">Bitte wählen</option><option>Fichte</option><option>Lärche</option><option>Beratung gewünscht</option></select>
-            <p class="feld-hinweis" id="h-holz">Derzeit Fichte oder Lärche. <span class="platzhalter">[PLATZHALTER: Preisaufschlag je Holzart folgt]</span></p>
-          </div>
-          <div class="feld" data-fuer="relief jesuskreuz engel">
-            <label for="finish">Oberfläche <span class="fuer-hinweis">(Relief-Bild, Jesuskreuz, Engel)</span></label>
-            <select id="finish" name="finish" aria-describedby="h-finish"><option value="">Bitte wählen</option><option>keines</option><option>Rosenrot</option><option>Schwarz</option><option>Nussbraun</option></select>
-            <p class="feld-hinweis" id="h-finish">Ohne Finish oder in Rosenrot, Schwarz oder Nussbraun. <span class="platzhalter">[PLATZHALTER: Oberflächen für Jesuskreuz und Engel bestätigen]</span></p>
-          </div>
-          <div class="feld" data-fuer="relief">
-            <label for="staffelei">Staffelei zum Aufstellen <span class="fuer-hinweis">(Relief-Bild)</span></label>
-            <select id="staffelei" name="staffelei" aria-describedby="h-staffelei"><option>Nein</option><option>Ja</option></select>
-            <p class="feld-hinweis" id="h-staffelei">Kleine Staffelei für Ihr Relief, Aufpreis 5 €.</p>
-          </div>
-          <div class="feld" data-fuer="magneten">
-            <label for="motiv">Motiv <span class="fuer-hinweis">(Magneten)</span></label>
-            <select id="motiv" name="motiv"><option value="">Bitte wählen</option><option>Altaussee</option><option>Altaussee Weihnachten</option><option>Bad Aussee</option><option>Bad Aussee Weihnachten</option><option>Gmunden</option><option>Gmunden Weihnachten</option><option>Grundlsee</option><option>Grundlsee Weihnachten</option><option>Hallstatt</option><option>Hallstatt Weihnachten</option><option>Krampus kaputt</option><option>Krampuslove</option><option>Skikrampus</option><option>Eigenes Motiv (ab 10 Stück)</option></select>
-          </div>
-          <div class="feld" data-fuer="magneten">
-            <label for="finish-magnet">Oberfläche <span class="fuer-hinweis">(Magneten)</span></label>
-            <select id="finish-magnet" name="finish_magnet"><option value="">Bitte wählen</option><option>keines</option><option>natürlich</option><option>Rosenrot</option><option>Schwarz</option><option>Nussbraun</option></select>
-          </div>
-          <div class="feld" data-fuer="sonder">
-            <label for="beschreibung">Was möchten Sie haben? <span class="fuer-hinweis">(Sonderanfertigung)</span></label>
-            <textarea id="beschreibung" name="beschreibung" rows="4" aria-describedby="h-beschreibung"></textarea>
-            <p class="feld-hinweis" id="h-beschreibung">Beschreiben Sie bitte ungefähr Ihre Idee.</p>
-          </div>
-          <div class="feld" data-fuer="relief magneten jesuskreuz engel sonder">
-            <label for="menge">Menge</label>
-            <input id="menge" name="menge" type="number" min="1" step="1" value="1" inputmode="numeric" aria-describedby="h-menge">
-            <p class="feld-hinweis" id="h-menge">Mehrere Stück in unterschiedlicher Ausführung? Schreiben Sie unten dazu, wie viele von welcher Variante.</p>
-          </div>
-          <div class="feld" data-fuer="relief magneten sonder">
-            <label for="bilder">Bild hochladen <span class="fuer-hinweis">(Relief-Bild, eigenes Magnet-Motiv, Sonderanfertigung)</span></label>
-            <input id="bilder" name="bilder" type="file" accept=".jpg,.jpeg,.png,.heic,image/jpeg,image/png,image/heic" multiple aria-describedby="h-bilder" data-max-anzahl="5" data-max-mb="10">
-            <div id="h-bilder">
-              <p class="feld-hinweis" data-fuer="relief">Für Ihr Relief: Foto, Zeichnung, Gemälde oder Hochzeitsbild – daraus wird Ihr Holzrelief.</p>
-              <p class="feld-hinweis" data-fuer="magneten">Eigenes Motiv (ab 10 Stück): Laden Sie eine 2-färbige Grafik oder eine Konturenzeichnung hoch. Innerhalb von 2 Werktagen bekommen Sie eine digitale Vorschau. Nicht alle Motive sind machbar, manche müssen stark vereinfacht werden.</p>
-              <p class="feld-hinweis" data-fuer="sonder">Skizze, Foto oder Vorlage Ihrer Idee.</p>
-              <p class="feld-hinweis">Höchstens 5 Bilder, je bis 10 MB, als JPG, PNG oder HEIC. Bitte nur Bilder senden, an denen Sie die Rechte haben.</p>
+          <legend>2 von 3 – Details zu deinen Stücken</legend>
+          <p class="feld-hinweis" id="details-leer" hidden>Wähle oben ein oder mehrere Produkte – dann erscheinen hier die passenden Angaben, für jedes Stück in einem eigenen Abschnitt.</p>
+          <!-- Produktabschnitte: js/app.js zeigt nur die gewählten (in Auswahl-Reihenfolge) und deaktiviert die übrigen, damit sie nicht mitgesendet werden. Ohne JavaScript sind alle sichtbar.
+               Vorschau: data-holz-<holz> / data-farbe-<farbe> am Bild = passendes Foto; fehlt es, erscheint der Hinweis „Holzbeispiel“ bzw. „Farbbeispiel“. -->
+          <div class="details-liste" id="details-liste">
+        <section class="produkt-details" id="d-relief" data-produkt="relief" aria-labelledby="dh-relief">
+          <h2 class="details-titel" id="dh-relief">Relief-Bild</h2>
+          <figure class="vorschau" id="v-relief">
+            <div class="vorschau-bild">
+              <img src="img/relief-esel-480w.webp" alt="Helles Holzrelief eines Esels mit dem Namen „Susi“, auf einer kleinen Staffelei" width="480" height="656" loading="lazy" data-standard="img/relief-esel-480w.webp" data-standard-alt="Helles Holzrelief eines Esels mit dem Namen „Susi“, auf einer kleinen Staffelei">
+              <span class="farbbeispiel" hidden><span class="farbpunkt" aria-hidden="true"></span><span class="farbbeispiel-text">Farbbeispiel</span></span>
             </div>
-            <p class="fehler" id="e-bilder" hidden></p>
+            <figcaption>Beispiel: Relief nach einem Tierfoto<span class="holzbeispiel" hidden> · Holzbeispiel: Das Foto zeigt nicht die gewählte Holzart.</span></figcaption>
+          </figure>
+          <div class="details-felder">
+          <fieldset class="wahl" id="relief-groesse" data-fehler="Bitte wähle eine Größe für dein Relief-Bild.">
+            <legend>Größe <span class="stern" aria-hidden="true">*</span></legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="relief_groesse" value="18 × 12 cm" id="relief-groesse-0"> 18 × 12 cm</label>
+              <label class="option"><input type="radio" name="relief_groesse" value="27 × 18 cm" id="relief-groesse-1"> 27 × 18 cm</label>
+              <label class="option"><input type="radio" name="relief_groesse" value="36 × 24 cm" id="relief-groesse-2"> 36 × 24 cm</label>
+              <label class="option"><input type="radio" name="relief_groesse" value="Beratung gewünscht" id="relief-groesse-3"> Beratung gewünscht</label>
+            </div>
+            <p class="fehler" id="e-relief-groesse" hidden></p>
+          </fieldset>
+          <fieldset class="wahl holzwahl">
+            <legend>Holzart</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="relief_holz" value="Fichte" id="relief-holz-0" checked> Fichte (Standard)</label>
+              <label class="option"><input type="radio" name="relief_holz" value="Lärche" id="relief-holz-1"> Lärche (+20 €)</label>
+            </div>
+          </fieldset>
+          <fieldset class="wahl farbwahl">
+            <legend>Oberfläche / Farbe</legend>
+            <div class="optionen">
+              <label class="option farbe"><input type="radio" name="relief_oberflaeche" value="keines" id="relief-farbe-0" checked><span class="farbpunkt fp-keines" aria-hidden="true"></span> keines</label>
+              <label class="option farbe"><input type="radio" name="relief_oberflaeche" value="Rosenrot" id="relief-farbe-1"><span class="farbpunkt fp-rosenrot" aria-hidden="true"></span> Rosenrot</label>
+              <label class="option farbe"><input type="radio" name="relief_oberflaeche" value="Schwarz" id="relief-farbe-2"><span class="farbpunkt fp-schwarz" aria-hidden="true"></span> Schwarz</label>
+              <label class="option farbe"><input type="radio" name="relief_oberflaeche" value="Nussbraun" id="relief-farbe-3"><span class="farbpunkt fp-nussbraun" aria-hidden="true"></span> Nussbraun</label>
+            </div>
+          </fieldset>
+          <fieldset class="wahl">
+            <legend>Staffelei zum Aufstellen</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="relief_staffelei" value="Nein" id="relief-staffelei-0" checked> Nein</label>
+              <label class="option"><input type="radio" name="relief_staffelei" value="Ja" id="relief-staffelei-1"> Ja (+5 €)</label>
+            </div>
+          </fieldset>
+          <div class="feld"><label for="relief-menge">Menge</label>
+            <input id="relief-menge" name="relief_menge" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+          <div class="feld"><label for="relief-anmerkung">Anmerkung zum Relief-Bild</label>
+            <textarea id="relief-anmerkung" name="relief_anmerkung" aria-describedby="h-relief-anmerkung" rows="3"></textarea>
+            <p class="feld-hinweis" id="h-relief-anmerkung">Zum Beispiel Namen und Datum, oder wie viele Stück von welcher Vorlage. Deine Vorlage lädst du unten bei „Bilder“ hoch.</p></div>
+          </div>
+        </section>
+        <section class="produkt-details" id="d-magneten" data-produkt="magneten" aria-labelledby="dh-magneten">
+          <h2 class="details-titel" id="dh-magneten">Magneten</h2>
+          <figure class="vorschau" id="v-magneten">
+            <div class="vorschau-bild">
+              <img src="img/magnet-hallstatt-480w.webp" alt="Holzmagnet mit gefrästem Hallstatt-Schriftzug, Dorfansicht mit Kirchturm und Jahreszahl 2026" width="480" height="360" loading="lazy" data-standard="img/magnet-hallstatt-480w.webp" data-standard-alt="Holzmagnet mit gefrästem Hallstatt-Schriftzug, Dorfansicht mit Kirchturm und Jahreszahl 2026">
+              <span class="farbbeispiel" hidden><span class="farbpunkt" aria-hidden="true"></span><span class="farbbeispiel-text">Farbbeispiel</span></span>
+            </div>
+            <figcaption>Beispiel: Magnet Hallstatt<span class="holzbeispiel" hidden> · Holzbeispiel: Das Foto zeigt nicht die gewählte Holzart.</span></figcaption>
+          </figure>
+          <div class="details-felder">
+          <fieldset class="wahl motive" id="magneten-motiv" data-fehler="Bitte wähle mindestens ein Motiv für deine Magneten." aria-describedby="h-magneten-motiv">
+            <legend>Motive (mehrere möglich) <span class="stern" aria-hidden="true">*</span></legend>
+            <div class="optionen">
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Altaussee" id="magneten-motiv-0"> Altaussee</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Altaussee Weihnachten" id="magneten-motiv-1"> Altaussee Weihnachten</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Bad Aussee" id="magneten-motiv-2"> Bad Aussee</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Bad Aussee Weihnachten" id="magneten-motiv-3"> Bad Aussee Weihnachten</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Gmunden" id="magneten-motiv-4"> Gmunden</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Gmunden Weihnachten" id="magneten-motiv-5"> Gmunden Weihnachten</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Grundlsee" id="magneten-motiv-6"> Grundlsee</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Grundlsee Weihnachten" id="magneten-motiv-7"> Grundlsee Weihnachten</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Hallstatt" id="magneten-motiv-8"> Hallstatt</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Hallstatt Weihnachten" id="magneten-motiv-9"> Hallstatt Weihnachten</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Krampus kaputt" id="magneten-motiv-10"> Krampus kaputt</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Krampuslove" id="magneten-motiv-11"> Krampuslove</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Skikrampus" id="magneten-motiv-12"> Skikrampus</label>
+              <label class="option"><input type="checkbox" name="magneten_motiv[]" value="Eigenes Motiv (ab 10 Stück)" id="magneten-motiv-13"> Eigenes Motiv (ab 10 Stück)</label>
+            </div>
+            <p class="fehler" id="e-magneten-motiv" hidden></p>
+            <p class="feld-hinweis" id="h-magneten-motiv">Eigenes Motiv ab 10 Stück: Lade unten eine 2-färbige Grafik oder Konturenzeichnung hoch. Innerhalb von 2 Werktagen bekommst du eine digitale Vorschau. Nicht alle Motive sind machbar, manche müssen stark vereinfacht werden.</p>
+          </fieldset>
+          <fieldset class="wahl farbwahl">
+            <legend>Oberfläche / Farbe</legend>
+            <div class="optionen">
+              <label class="option farbe"><input type="radio" name="magneten_oberflaeche" value="keines" id="magneten-farbe-0" checked><span class="farbpunkt fp-keines" aria-hidden="true"></span> keines</label>
+              <label class="option farbe"><input type="radio" name="magneten_oberflaeche" value="natürlich" id="magneten-farbe-1"><span class="farbpunkt fp-natuerlich" aria-hidden="true"></span> natürlich</label>
+              <label class="option farbe"><input type="radio" name="magneten_oberflaeche" value="Rosenrot" id="magneten-farbe-2"><span class="farbpunkt fp-rosenrot" aria-hidden="true"></span> Rosenrot</label>
+              <label class="option farbe"><input type="radio" name="magneten_oberflaeche" value="Schwarz" id="magneten-farbe-3"><span class="farbpunkt fp-schwarz" aria-hidden="true"></span> Schwarz</label>
+              <label class="option farbe"><input type="radio" name="magneten_oberflaeche" value="Nussbraun" id="magneten-farbe-4"><span class="farbpunkt fp-nussbraun" aria-hidden="true"></span> Nussbraun</label>
+            </div>
+          </fieldset>
+          <div class="feld"><label for="magneten-menge">Menge</label>
+            <input id="magneten-menge" name="magneten_menge" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+          <div class="feld"><label for="magneten-anmerkung">Anmerkung zu den Magneten</label>
+            <textarea id="magneten-anmerkung" name="magneten_anmerkung" aria-describedby="h-magneten-anmerkung" rows="3"></textarea>
+            <p class="feld-hinweis" id="h-magneten-anmerkung">Mehrere Motive? Schreib mir, wie viele von welchem Motiv.</p></div>
+          </div>
+        </section>
+        <section class="produkt-details" id="d-jesuskreuz" data-produkt="jesuskreuz" aria-labelledby="dh-jesuskreuz">
+          <h2 class="details-titel" id="dh-jesuskreuz">Jesuskreuz</h2>
+          <figure class="vorschau" id="v-jesuskreuz">
+            <div class="vorschau-bild">
+              <img src="img/jesuskreuz-480w.webp" alt="Jesuskreuz aus Fichte mit gefräster Christusfigur und INRI-Tafel" width="480" height="640" loading="lazy" data-standard="img/jesuskreuz-480w.webp" data-standard-alt="Jesuskreuz aus Fichte mit gefräster Christusfigur und INRI-Tafel" data-holz-fichte="img/jesuskreuz-480w.webp" data-holz-laerche="img/jesuskreuz-vergleich-480w.webp" data-holz-laerche-alt="Zwei Jesuskreuze nebeneinander, aus Fichte und aus Lärche">
+              <span class="farbbeispiel" hidden><span class="farbpunkt" aria-hidden="true"></span><span class="farbbeispiel-text">Farbbeispiel</span></span>
+            </div>
+            <figcaption>Beispiel: Jesuskreuz, 30 × 20 cm<span class="holzbeispiel" hidden> · Holzbeispiel: Das Foto zeigt nicht die gewählte Holzart.</span></figcaption>
+          </figure>
+          <div class="details-felder">
+          <fieldset class="wahl">
+            <legend>Größe</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="jesuskreuz_groesse" value="30 × 20 cm" id="jesuskreuz-groesse-0" checked> 30 × 20 cm (Standard)</label>
+              <label class="option"><input type="radio" name="jesuskreuz_groesse" value="Anderes Maß" id="jesuskreuz-groesse-1"> Anderes Maß (bitte unten angeben)</label>
+            </div>
+          </fieldset>
+          <div class="feld"><label for="jesuskreuz-wunschmass">Wunschmaß in cm</label>
+            <input id="jesuskreuz-wunschmass" name="jesuskreuz_wunschmass" aria-describedby="h-jesuskreuz-wunschmass" type="text" data-fehler="Bitte gib das Maß so an: Breite × Höhe in cm, zum Beispiel 40 × 25.">
+            <p class="feld-hinweis" id="h-jesuskreuz-wunschmass">Breite × Höhe, zum Beispiel 40 × 25.</p>
+            <p class="fehler" id="e-jesuskreuz-wunschmass" hidden></p></div>
+          <fieldset class="wahl holzwahl">
+            <legend>Holzart</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="jesuskreuz_holz" value="Fichte" id="jesuskreuz-holz-0" checked> Fichte (Standard)</label>
+              <label class="option"><input type="radio" name="jesuskreuz_holz" value="Lärche" id="jesuskreuz-holz-1"> Lärche (+20 €)</label>
+            </div>
+          </fieldset>
+          <fieldset class="wahl farbwahl" aria-describedby="h-jesuskreuz-farbe">
+            <legend>Oberfläche / Farbe</legend>
+            <div class="optionen">
+              <label class="option farbe"><input type="radio" name="jesuskreuz_oberflaeche" value="keines" id="jesuskreuz-farbe-0" checked><span class="farbpunkt fp-keines" aria-hidden="true"></span> keines</label>
+              <label class="option farbe"><input type="radio" name="jesuskreuz_oberflaeche" value="Rosenrot" id="jesuskreuz-farbe-1"><span class="farbpunkt fp-rosenrot" aria-hidden="true"></span> Rosenrot</label>
+              <label class="option farbe"><input type="radio" name="jesuskreuz_oberflaeche" value="Schwarz" id="jesuskreuz-farbe-2"><span class="farbpunkt fp-schwarz" aria-hidden="true"></span> Schwarz</label>
+              <label class="option farbe"><input type="radio" name="jesuskreuz_oberflaeche" value="Nussbraun" id="jesuskreuz-farbe-3"><span class="farbpunkt fp-nussbraun" aria-hidden="true"></span> Nussbraun</label>
+            </div>
+            <p class="feld-hinweis" id="h-jesuskreuz-farbe"><span class="platzhalter">[PLATZHALTER: Oberflächen für das Jesuskreuz bestätigen]</span></p>
+          </fieldset>
+          <div class="feld"><label for="jesuskreuz-menge">Menge</label>
+            <input id="jesuskreuz-menge" name="jesuskreuz_menge" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+          <div class="feld"><label for="jesuskreuz-anmerkung">Anmerkung zum Jesuskreuz</label>
+            <textarea id="jesuskreuz-anmerkung" name="jesuskreuz_anmerkung" aria-describedby="h-jesuskreuz-anmerkung" rows="3"></textarea>
+            <p class="feld-hinweis" id="h-jesuskreuz-anmerkung">Zum Beispiel, in welche Richtung die Figur schauen soll.</p></div>
+          </div>
+        </section>
+        <section class="produkt-details" id="d-engel" data-produkt="engel" aria-labelledby="dh-engel">
+          <h2 class="details-titel" id="dh-engel">Engel</h2>
+          <figure class="vorschau" id="v-engel">
+            <div class="vorschau-bild">
+              <img src="img/produkt-engel.svg" alt="Platzhalter-Illustration eines Engels aus Holz" width="800" height="600" loading="lazy" data-standard="img/produkt-engel.svg" data-standard-alt="Platzhalter-Illustration eines Engels aus Holz">
+              <span class="farbbeispiel" hidden><span class="farbpunkt" aria-hidden="true"></span><span class="farbbeispiel-text">Farbbeispiel</span></span>
+            </div>
+            <figcaption>Vorlage – ein Foto folgt<span class="holzbeispiel" hidden> · Holzbeispiel: Das Foto zeigt nicht die gewählte Holzart.</span></figcaption>
+          </figure>
+          <div class="details-felder">
+          <div class="feld"><label for="engel-wunschmass">Größe in cm</label>
+            <input id="engel-wunschmass" name="engel_wunschmass" aria-describedby="h-engel-wunschmass" type="text" data-fehler="Bitte gib das Maß so an: Breite × Höhe in cm, zum Beispiel 20 × 30.">
+            <p class="feld-hinweis" id="h-engel-wunschmass">Breite × Höhe, zum Beispiel 20 × 30. Unsicher? Lass das Feld einfach frei. <span class="platzhalter">[PLATZHALTER: Standardgrößen für Engel vom Inhaber]</span></p>
+            <p class="fehler" id="e-engel-wunschmass" hidden></p></div>
+          <fieldset class="wahl holzwahl">
+            <legend>Holzart</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="engel_holz" value="Fichte" id="engel-holz-0" checked> Fichte (Standard)</label>
+              <label class="option"><input type="radio" name="engel_holz" value="Lärche" id="engel-holz-1"> Lärche (+20 €)</label>
+            </div>
+          </fieldset>
+          <fieldset class="wahl farbwahl">
+            <legend>Oberfläche / Farbe</legend>
+            <div class="optionen">
+              <label class="option farbe"><input type="radio" name="engel_oberflaeche" value="keines" id="engel-farbe-0" checked><span class="farbpunkt fp-keines" aria-hidden="true"></span> keines</label>
+              <label class="option farbe"><input type="radio" name="engel_oberflaeche" value="Rosenrot" id="engel-farbe-1"><span class="farbpunkt fp-rosenrot" aria-hidden="true"></span> Rosenrot</label>
+              <label class="option farbe"><input type="radio" name="engel_oberflaeche" value="Schwarz" id="engel-farbe-2"><span class="farbpunkt fp-schwarz" aria-hidden="true"></span> Schwarz</label>
+              <label class="option farbe"><input type="radio" name="engel_oberflaeche" value="Nussbraun" id="engel-farbe-3"><span class="farbpunkt fp-nussbraun" aria-hidden="true"></span> Nussbraun</label>
+            </div>
+          </fieldset>
+          <div class="feld"><label for="engel-menge">Menge</label>
+            <input id="engel-menge" name="engel_menge" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+          <div class="feld"><label for="engel-anmerkung">Anmerkung zum Engel</label>
+            <textarea id="engel-anmerkung" name="engel_anmerkung" rows="3"></textarea></div>
+          </div>
+        </section>
+        <section class="produkt-details" id="d-trophaee" data-produkt="trophaee" aria-labelledby="dh-trophaee">
+          <h2 class="details-titel" id="dh-trophaee">Trophäe / Pokal</h2>
+          <figure class="vorschau" id="v-trophaee">
+            <div class="vorschau-bild">
+              <img src="img/produkt-trophaee.svg" alt="Platzhalter-Illustration eines Pokals auf einem Holzsockel" width="800" height="600" loading="lazy" data-standard="img/produkt-trophaee.svg" data-standard-alt="Platzhalter-Illustration eines Pokals auf einem Holzsockel">
+              <span class="farbbeispiel" hidden><span class="farbpunkt" aria-hidden="true"></span><span class="farbbeispiel-text">Farbbeispiel</span></span>
+            </div>
+            <figcaption>Vorlage – Trophäen und Pokale kommen bald<span class="holzbeispiel" hidden> · Holzbeispiel: Das Foto zeigt nicht die gewählte Holzart.</span></figcaption>
+          </figure>
+          <div class="details-felder">
+          <p class="feld-hinweis">Trophäen und Pokale sind in Vorbereitung – du kannst aber gern schon anfragen, ich melde mich bei dir.</p>
+          <div class="feld"><label for="trophaee-anlass">Anlass oder Verein</label>
+            <input id="trophaee-anlass" name="trophaee_anlass" aria-describedby="h-trophaee-anlass" type="text">
+            <p class="feld-hinweis" id="h-trophaee-anlass">Zum Beispiel Vereinsmeisterschaft, Jubiläum oder Feier.</p></div>
+          <div class="feld"><label for="trophaee-beschriftung">Beschriftung</label>
+            <textarea id="trophaee-beschriftung" name="trophaee_beschriftung" aria-describedby="h-trophaee-beschriftung" rows="3"></textarea>
+            <p class="feld-hinweis" id="h-trophaee-beschriftung">So, wie es später auf der Trophäe stehen soll.</p></div>
+          <div class="feld"><label for="trophaee-menge">Menge</label>
+            <input id="trophaee-menge" name="trophaee_menge" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+          <div class="feld"><label for="trophaee-anmerkung">Anmerkung zur Trophäe</label>
+            <textarea id="trophaee-anmerkung" name="trophaee_anmerkung" rows="3"></textarea></div>
+          </div>
+        </section>
+        <section class="produkt-details" id="d-sonder" data-produkt="sonder" aria-labelledby="dh-sonder">
+          <h2 class="details-titel" id="dh-sonder">Sonderanfertigung</h2>
+          <figure class="vorschau" id="v-sonder">
+            <div class="vorschau-bild">
+              <img src="img/spruchtafel-480w.webp" alt="Holztafel aus Zirbe mit dem gefrästen Gedicht „Des Jägers Klage!“ in Frakturschrift" width="480" height="360" loading="lazy" data-standard="img/spruchtafel-480w.webp" data-standard-alt="Holztafel aus Zirbe mit dem gefrästen Gedicht „Des Jägers Klage!“ in Frakturschrift">
+              <span class="farbbeispiel" hidden><span class="farbpunkt" aria-hidden="true"></span><span class="farbbeispiel-text">Farbbeispiel</span></span>
+            </div>
+            <figcaption>Beispiel: Spruchtafel aus Zirbe, 90 × 40 cm<span class="holzbeispiel" hidden> · Holzbeispiel: Das Foto zeigt nicht die gewählte Holzart.</span></figcaption>
+          </figure>
+          <div class="details-felder">
+          <div class="feld"><label for="sonder-beschreibung">Was möchtest du haben? <span class="stern" aria-hidden="true">*</span></label>
+            <textarea required aria-required="true" id="sonder-beschreibung" name="sonder_beschreibung" aria-describedby="h-sonder-beschreibung" rows="4" data-fehler="Bitte beschreib kurz, was du haben möchtest."></textarea>
+            <p class="feld-hinweis" id="h-sonder-beschreibung">Beschreib mir ungefähr deine Idee. Skizzen oder Fotos lädst du unten bei „Bilder“ hoch.</p>
+            <p class="fehler" id="e-sonder-beschreibung" hidden></p></div>
+          <div class="feld"><label for="sonder-masse">Ungefähre Größe in cm</label>
+            <input id="sonder-masse" name="sonder_masse" type="text"></div>
+          <div class="feld"><label for="sonder-menge">Menge</label>
+            <input id="sonder-menge" name="sonder_menge" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+          </div>
+        </section>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend>3 von 3 – Wunschtext und Kontakt</legend>
+          <legend>3 von 3 – Bilder, Wunschtext und Kontakt</legend>
+          <div class="feld" id="upload-feld"><label for="bilder">Bilder hochladen</label>
+            <input id="bilder" name="bilder" type="file" accept=".jpg,.jpeg,.png,.heic,image/jpeg,image/png,image/heic" multiple aria-describedby="h-bilder" data-max-anzahl="10" data-max-mb="10">
+            <div id="h-bilder"><p class="feld-hinweis">Bis zu 10 Bilder, je höchstens 10 MB, als JPG, PNG oder HEIC – zum Beispiel deine Vorlage fürs Relief, ein eigenes Magnet-Motiv oder eine Skizze. Du kannst mehrmals auswählen, jede Auswahl kommt zur Liste dazu. Bitte schick nur Bilder, an denen du die Rechte hast.</p></div>
+            <ul class="bilder-liste" id="bilder-liste" hidden></ul>
+            <p class="feld-hinweis" id="bilder-zaehler" aria-live="polite"></p>
+            <p class="fehler" id="e-bilder" hidden></p>
+          </div>
           <div class="feld"><label for="text">Wunschtext oder Nachricht</label><textarea id="text" name="text" rows="4" aria-describedby="h-text"></textarea>
-            <p class="feld-hinweis" id="h-text">Zum Beispiel Namen, Datum oder Ort – so, wie es später auf dem Stück stehen soll. Oder alles, was wir sonst wissen sollten.</p></div>
-          <div class="feld"><label for="name">Ihr Name <span class="stern" aria-hidden="true">*</span></label>
-            <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" data-fehler="Bitte tragen Sie Ihren Namen ein, damit wir Sie ansprechen können.">
+            <p class="feld-hinweis" id="h-text">Zum Beispiel Namen, Datum oder Ort – so, wie es später auf dem Stück stehen soll. Oder alles, was ich sonst wissen sollte.</p></div>
+          <div class="feld"><label for="name">Dein Name <span class="stern" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" data-fehler="Bitte trag deinen Namen ein, damit ich dich ansprechen kann.">
             <p class="fehler" id="e-name" hidden></p></div>
-          <div class="feld"><label for="mail">Ihre E-Mail-Adresse <span class="stern" aria-hidden="true">*</span></label>
-            <input id="mail" name="mail" type="email" autocomplete="email" required aria-required="true" aria-describedby="h-mail" data-fehler="Diese E-Mail-Adresse scheint nicht zu stimmen. Bitte prüfen Sie sie, zum Beispiel name@beispiel.at." data-fehler-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein, damit wir Ihnen antworten können.">
-            <p class="feld-hinweis" id="h-mail">Dorthin schicken wir unsere Antwort.</p><p class="fehler" id="e-mail" hidden></p></div>
+          <div class="feld"><label for="mail">Deine E-Mail-Adresse <span class="stern" aria-hidden="true">*</span></label>
+            <input id="mail" name="mail" type="email" autocomplete="email" required aria-required="true" aria-describedby="h-mail" data-fehler="Diese E-Mail-Adresse scheint nicht zu stimmen. Bitte prüf sie, zum Beispiel name@beispiel.at." data-fehler-leer="Bitte trag deine E-Mail-Adresse ein, damit ich dir antworten kann.">
+            <p class="feld-hinweis" id="h-mail">Dorthin schicke ich meine Antwort.</p><p class="fehler" id="e-mail" hidden></p></div>
           <div class="feld"><label for="tel">Telefon</label>
-            <input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="h-tel" data-fehler="Bitte verwenden Sie nur Ziffern, Leerzeichen, + und –, zum Beispiel +43 …">
-            <p class="feld-hinweis" id="h-tel">Nur falls wir bei Rückfragen kurz anrufen sollen.</p><p class="fehler" id="e-tel" hidden></p></div>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="h-tel" data-fehler="Bitte verwende nur Ziffern, Leerzeichen, + und –, zum Beispiel +43 …">
+            <p class="feld-hinweis" id="h-tel">Nur falls ich bei Rückfragen kurz anrufen soll.</p><p class="fehler" id="e-tel" hidden></p></div>
         </fieldset>
 
-        <p class="datenschutz-hinweis">Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="./datenschutz.html">Datenschutzerklärung</a> und unter <a href="#hinweise">Weitere Hinweise</a>.</p>
+        <p class="datenschutz-hinweis">Ich verwende deine Angaben nur, um deine Anfrage zu beantworten. Mehr dazu in der <a href="./datenschutz.html">Datenschutzerklärung</a> und unter <a href="#hinweise">Weitere Hinweise</a>.</p>
 
         <!-- ERWEITERUNG: Zahlung – später ggf. Zahlungslink erst NACH Auftragsbestätigung per E-Mail; hier keine Zahlung -->
         <button class="btn btn-primary" type="submit">Anfrage senden</button>
         <p id="status" class="feld-hinweis" role="status"></p>
         <div id="versand-hinweis" class="warnbox versand-hinweis" tabindex="-1" hidden>
-          <p><strong>Danke! Das Senden über die Website wird gerade eingerichtet.</strong> Bitte schicken Sie Ihre Anfrage vorerst per E-Mail an <a href="mailto:artelier@almwirt.at">artelier@almwirt.at</a> oder rufen Sie uns an: <a href="tel:+436606534223">+43&nbsp;660&nbsp;6534223</a>. Ihre Eingaben bleiben auf dieser Seite stehen.</p>
+          <p><strong>Danke! Das Senden über die Website wird gerade eingerichtet.</strong> Bitte schick mir deine Anfrage vorerst per E-Mail an <a href="mailto:artelier@almwirt.at">artelier@almwirt.at</a> oder ruf mich an: <a href="tel:+436606534223">+43&nbsp;660&nbsp;6534223</a>. Deine Eingaben bleiben auf dieser Seite stehen.</p>
         </div>
       </form>
 
       <section class="hinweisbox hinweise" id="hinweise" aria-labelledby="hinweise-titel">
         <h2 id="hinweise-titel">Weitere Hinweise</h2>
         <h3>Antwort und Ablauf</h3>
-        <p>Nach Ihrer Anfrage erhalten Sie innerhalb von 2 Werktagen ein Angebot (bei Lagerware mit Preis und Versandkosten) oder eine digitale Vorschau mit Infos zu Produktions- und Versandzeiten. Erst wenn Sie annehmen und wir den Auftrag bestätigen, kommt ein Vertrag zustande; die Rechnung folgt mit der Auftragsbestätigung. Bei Sonderanfertigungen kann es länger dauern.</p>
+        <p>Nach deiner Anfrage erhältst du innerhalb von 2 Werktagen ein Angebot (bei Lagerware mit Preis und Versandkosten) oder eine digitale Vorschau mit Infos zu Produktions- und Versandzeiten. Erst wenn du annimmst und ich den Auftrag bestätige, kommt ein Vertrag zustande; die Rechnung folgt mit der Auftragsbestätigung. Bei Sonderanfertigungen kann es länger dauern.</p>
         <h3>Zahlung</h3>
         <p>Zahlung per Überweisung oder bar bei Selbstabholung.</p>
         <h3>Versand und Abholung</h3>
         <p>Selbstabholung oder Versand innerhalb Österreichs, in die EU, in die Schweiz und in Drittländer. Versandfrei nach Österreich ab 50 € Warenwert, in die EU ab 100 €. <span class="platzhalter">[PLATZHALTER: Versandkosten unter diesen Grenzen vom Inhaber ergänzen]</span></p>
-        <h3>Rücktritt bei Anfertigungen nach Ihren Wünschen</h3>
-        <p>Stücke, die nach Ihren Vorgaben angefertigt werden – etwa nach Ihrem Foto, mit Ihrem Wunschtext oder eigenem Motiv –, sind in der Regel vom gesetzlichen Rücktrittsrecht ausgenommen (§ 18 Abs. 1 Z 3 FAGG). Für Lagerware ohne Personalisierung gilt grundsätzlich ein 14-tägiges Rücktrittsrecht; die Details nennen wir im Angebot. <span class="platzhalter">[PLATZHALTER: Text rechtlich prüfen lassen; Widerrufsbelehrung und Muster-Formular ergänzen, sobald online verkauft wird]</span></p>
+        <h3>Rücktritt bei Anfertigungen nach deinen Wünschen</h3>
+        <p>Stücke, die ich nach deinen Vorgaben anfertige – etwa nach deinem Foto, mit deinem Wunschtext oder eigenem Motiv –, sind in der Regel vom gesetzlichen Rücktrittsrecht ausgenommen (§ 18 Abs. 1 Z 3 FAGG). Für Lagerware ohne Personalisierung gilt grundsätzlich ein 14-tägiges Rücktrittsrecht; die Details nenne ich dir im Angebot. <span class="platzhalter">[PLATZHALTER: Text rechtlich prüfen lassen; Widerrufsbelehrung und Muster-Formular ergänzen, sobald online verkauft wird]</span></p>
       </section>
     </div></div>
   </main>
@@ -193,7 +372,7 @@
         <ul>
           <li><a href="produkte.html">Produkte</a></li>
           <li><a href="./#handwerk">Handwerk</a></li>
-          <li><a href="./#ueber-uns">Über uns</a></li>
+          <li><a href="./#ueber-mich">Über mich</a></li>
           <li><a href="./#kontakt">Kontakt</a></li>
           <li><a href="anfrage.html">Anfrage</a></li>
         </ul>

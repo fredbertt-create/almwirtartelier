@@ -5,7 +5,7 @@ Statische Website (HTML/CSS, minimal JavaScript) für **Almwirt Artelier**, Bad 
 ## Struktur
 
 ```
-index.html          Startseite (Hero, Produkte, Anfrage-Ablauf, Handwerk, Über uns, Kontakt-Band)
+index.html          Startseite (Hero, Produkte, Anfrage-Ablauf, Handwerk, Über mich, Kontakt-Band)
 anfrage.html        Anfrage-Formular (POST an Formular-Dienst, noch nicht eingerichtet) + „Weitere Hinweise“ (#hinweise)
 produkte.html       Produktseite: Magneten, Relief-Bild, Jesuskreuz, Engel, Sonderanfertigung, Trophäen (kommt bald)
 impressum.html      Impressum/Offenlegung (Vorlage)

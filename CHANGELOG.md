@@ -1,5 +1,12 @@
 # Changelog
 
+## Runde 6 (Inhaber-Feedback, 15.12.2026)
+- Alle Texte in der Du-Form und in der Ich-Form (Martin arbeitet allein): Seiten, Meta-Beschreibungen, Alt-Texte, JSON-LD, README, Rechtstexte; „Über uns“ wird „Über mich“ (#ueber-mich).
+- Anfrage: Mehrfachauswahl der Produkte (Relief-Bild, Magneten, Jesuskreuz, Engel, Trophäe/Pokal, Sonderanfertigung); je Produkt ein eigener Abschnitt in Auswahlreihenfolge mit Vorschaubild, Holzart (Fichte Standard / Lärche +20 €), Oberfläche mit Farbfeldern und „Farbbeispiel“, Menge, Anmerkung; ohne JavaScript sind alle Abschnitte sichtbar.
+- Bild-Upload: bis zu 10 Bilder (JPG/PNG/HEIC, je höchstens 10 MB) mit Liste und Entfernen-Knöpfen.
+- Trophäe/Pokal anfragbar (Karte und Produktseite verlinken auf anfrage.html?produkt=trophaee).
+- Hero nach Design-Vorgabe v2.1: kein Vollflächen-Overlay, Text ab 900 px auf Tafel unten links, mobil Bild oben mit eigenem Ausschnitt (Schild sichtbar), Text darunter; H1 in Lora 600 (selbst gehostet, OFL).
+
 ## Runde 5 (Inhaber-Feedback, 15.12.2026)
 - E-Mail überall artelier@almwirt.at (Footer mit Telefon).
 - Produkte laut Inhaber: Magneten, Relief-Bild, Jesuskreuz, Engel; Trophäen & Pokale „Kommt bald“; Bilderrahmen entfernt. Neue Seite produkte.html mit Angaben aus Instagram und Tally-Formular.
