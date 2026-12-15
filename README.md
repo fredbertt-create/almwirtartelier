@@ -54,7 +54,7 @@ Die `404.html` verwendet absolute Pfade mit dem Präfix `/almwirtartelier/` (CSS
 
 ## Kontaktdaten (Stand 15.12.2026)
 
-Aus der verlinkten Datenschutzerklärung des Linktrees übernommen: Name Martin Köberl, Alte Salzstraße 4, 8990 Bad Aussee, Telefon +43 660 6534223, E-Mail koeberl.mar@gmail.com. Weiterhin offen (Platzhalter): Rechtsform, Gewerbe, Gewerbebehörde, UID, Firmenbuch, Kammer, Domain.
+Aus der verlinkten Datenschutzerklärung des Linktrees übernommen: Name Martin Köberl, Alte Salzstraße 4, 8990 Bad Aussee, Telefon +43 660 6534223, E-Mail: artelier@almwirt.at (vom Inhaber bestätigt, 15.12.2026). Weiterhin offen (Platzhalter): Rechtsform, Gewerbe, Gewerbebehörde, UID, Firmenbuch, Kammer, Domain.
 
 ## Kontaktdaten zentral setzen
 
