@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Anfrage – Almwirt Artelier</title>
+  <meta name="description" content="Unverbindliche Anfrage für Bilderrahmen, Trophäen, Andenken aus dem Ausseerland oder Hochzeitsartikel aus Holz – Almwirt Artelier, Bad Aussee">
+  <!-- TEST-VERSION: vor Livegang "noindex" entfernen und canonical, og:url, og:image (1200×630) mit echter Domain ergänzen – siehe README, Checkliste -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2C5F4A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:site_name" content="Almwirt Artelier">
+  <meta property="og:title" content="Anfrage – Almwirt Artelier">
+  <meta property="og:description" content="Unverbindliche Anfrage für Holzprodukte aus Bad Aussee">
+  <!-- Livegang (nach Domain-Entscheidung, siehe README): <link rel="canonical" href="https://DOMAIN/anfrage.html">, <meta property="og:url" content="https://DOMAIN/…">, <meta property="og:image" content="https://DOMAIN/img/og-image.jpg"> (1200×630, liegt bereit), <meta name="twitter:card" content="summary_large_image"> -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/lora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js"></script>
+</head><body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="./">
+        <img src="favicon.svg" alt="" width="32" height="32">Almwirt Artelier
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="./#produkte">Produkte</a></li>
+          <li><a href="./#handwerk">Handwerk</a></li>
+          <li><a href="./#ueber-uns">Über uns</a></li>
+          <li><a href="./#kontakt">Kontakt</a></li>
+          <li><a href="anfrage.html" aria-current="page">Anfrage</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt" tabindex="-1">
+    <div class="seite-kopf"><div class="container"><h1>Ihr Wunschstück anfragen</h1></div></div>
+    <div class="anfrage"><div class="container">
+      <div class="warnbox" role="note">
+        <p><strong>Testseite.</strong> Diese Anfrage ist eine <strong>Vorbereitung ohne Server</strong>: Beim Absenden öffnet sich Ihr E-Mail-Programm mit einer fertigen Nachricht an uns; erst Ihr „Senden“ dort verschickt sie. Alle Angaben in <span class="platzhalter">[PLATZHALTER]</span> muss der Inhaber festlegen.</p>
+      </div>
+      <p class="intro">In drei kurzen Schritten sagen Sie uns, was Sie sich vorstellen. Wir antworten mit einem Angebot per E-Mail <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: in der Regel innerhalb von … Werktagen]</span>. Die Anfrage ist unverbindlich: Ein Vertrag entsteht erst, wenn wir Ihren Auftrag bestätigen.</p>
+
+      <noscript><p class="warnbox">Zum Absenden wird JavaScript benötigt. Schreiben Sie uns alternativ direkt: <a href="mailto:info@example.com?subject=Anfrage">info@example.com</a> <span class="platzhalter" data-ph="email">[PLATZHALTER: echte E-Mail-Adresse]</span></p></noscript>
+
+      <!-- ERWEITERUNG: Tally – Variante A: dieses <form> ersetzen durch einen Link-Button zum externen Tally-Formular (rel="noopener");
+           Variante B: Formular an eigenen Endpunkt senden (action setzen, CSP form-action/connect-src anpassen, Serverprüfung, Honeypot).
+           Details: docs/ERWEITERUNG.md. Aktueller Modus: data-modus="mailto" (siehe js/app.js). -->
+      <form class="anfrage-form" id="anfrage-form" novalidate data-modus="mailto" data-empfaenger="info@example.com">
+        <p id="fehler-summary" class="fehler-summary" role="alert" tabindex="-1" hidden></p>
+
+        <fieldset>
+          <legend id="l-produkt">1 von 3 – Was darf es sein? <span class="pflicht">(Pflichtfeld)</span></legend>
+          <div class="optionen" role="radiogroup" aria-labelledby="l-produkt" aria-required="true" id="produkt-gruppe" data-fehler="Bitte wählen Sie ein Produkt, damit wir Ihre Anfrage richtig zuordnen können.">
+            <label class="option"><input type="radio" name="produkt" value="Bilderrahmen" id="p-bilderrahmen"> Bilderrahmen</label>
+            <label class="option"><input type="radio" name="produkt" value="Trophäe / Pokal" id="p-trophaee"> Trophäe / Pokal</label>
+            <label class="option"><input type="radio" name="produkt" value="Andenken Ausseerland" id="p-andenken"> Andenken Ausseerland</label>
+            <label class="option"><input type="radio" name="produkt" value="Hochzeit" id="p-hochzeit"> Hochzeit</label>
+            <label class="option"><input type="radio" name="produkt" value="Sonderanfertigung" id="p-sonder"> Sonderanfertigung (z. B. Foto-Relief, Wunschmotiv)</label>
+          </div>
+          <p class="fehler" id="e-produkt" hidden></p>
+          <p class="feld-hinweis">Wählen Sie die passende Rubrik. Etwas anderes? Dann „Sonderanfertigung“. <span class="platzhalter">[PLATZHALTER: Produktrubriken vom Inhaber bestätigen]</span></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>2 von 3 – Größe, Holz und Oberfläche</legend>
+          <div class="feld"><label for="groesse">Gewünschte Größe (in cm)</label>
+            <select id="groesse" name="groesse" aria-describedby="h-groesse"><option value="">Bitte wählen</option><option>18 × 12 cm</option><option>27 × 18 cm</option><option>36 × 24 cm</option><option>Beratung gewünscht</option></select>
+            <p class="feld-hinweis" id="h-groesse">Breite × Höhe in Zentimetern. Unsicher? Wählen Sie „Beratung gewünscht“. <span class="platzhalter">[PLATZHALTER: Größen und Einheit laut Tally-Formular des Inhabers bestätigen]</span></p></div>
+          <div class="feld"><label for="wunschmass">Eigenes Maß (in cm, optional)</label>
+            <input id="wunschmass" name="wunschmass" type="text" aria-describedby="h-wunschmass" data-fehler="Bitte geben Sie das Maß so an: Breite × Höhe in cm, zum Beispiel 30 × 20.">
+            <p class="feld-hinweis" id="h-wunschmass">Zum Beispiel 30 × 20. Wir melden uns, wenn das Maß technisch nicht passt.</p>
+            <p class="fehler" id="e-wunschmass" hidden></p></div>
+          <div class="feld"><label for="holz">Holzart</label>
+            <select id="holz" name="holz" aria-describedby="h-holz"><option value="">Bitte wählen</option><option>Beratung gewünscht</option></select>
+            <p class="feld-hinweis" id="h-holz">Nicht sicher? Wählen Sie „Beratung gewünscht“ – wir empfehlen Ihnen etwas. <span class="platzhalter">[PLATZHALTER: Holzarten vom Inhaber ergänzen]</span></p></div>
+          <div class="feld"><label for="finish">Oberfläche</label>
+            <select id="finish" name="finish" aria-describedby="h-finish"><option value="">Bitte wählen</option><option>Beratung gewünscht</option></select>
+            <p class="feld-hinweis" id="h-finish">Wie soll sich das Stück anfühlen und aussehen? <span class="platzhalter">[PLATZHALTER: Finish-Optionen vom Inhaber ergänzen]</span></p></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3 von 3 – Text, Foto und Kontakt</legend>
+          <div class="feld"><label for="text">Text oder Nachricht (optional)</label><textarea id="text" name="text" rows="4" aria-describedby="h-text"></textarea>
+            <p class="feld-hinweis" id="h-text">Zum Beispiel Name, Datum oder Ihr Wunschtext. Bitte so schreiben, wie er später auf dem Stück stehen soll – wir prüfen ihn vor dem Fräsen noch einmal mit Ihnen. <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Rückfrage vor Fertigung]</span></p></div>
+          <p class="foto-weg" id="h-foto"><strong>Foto (optional):</strong> Hängen Sie Fotos oder Logos einfach als Anhang an die E-Mail, die sich beim Absenden öffnet. Bitte nur Material senden, für das Sie die Rechte haben.</p>
+          <div class="feld"><label for="name">Ihr Name <span class="pflicht">(Pflichtfeld)</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="h-name" data-fehler="Bitte tragen Sie Ihren Namen ein, damit wir Sie ansprechen können.">
+            <p class="feld-hinweis" id="h-name">Damit wir Sie persönlich ansprechen können.</p><p class="fehler" id="e-name" hidden></p></div>
+          <div class="feld"><label for="mail">Ihre E-Mail-Adresse <span class="pflicht">(Pflichtfeld)</span></label>
+            <input id="mail" name="mail" type="email" autocomplete="email" required aria-required="true" aria-describedby="h-mail" data-fehler="Diese E-Mail-Adresse scheint nicht zu stimmen. Bitte prüfen Sie sie, zum Beispiel name@beispiel.at." data-fehler-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein, damit wir Ihnen das Angebot schicken können.">
+            <p class="feld-hinweis" id="h-mail">Dorthin schicken wir Ihr Angebot. Wir verwenden die Adresse nur für Ihre Anfrage.</p><p class="fehler" id="e-mail" hidden></p></div>
+          <div class="feld"><label for="tel">Telefon (optional)</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="h-tel" data-fehler="Bitte verwenden Sie nur Ziffern, Leerzeichen, + und –, zum Beispiel +43 …">
+            <p class="feld-hinweis" id="h-tel">Nur falls wir bei Rückfragen kurz anrufen sollen.</p><p class="fehler" id="e-tel" hidden></p></div>
+        </fieldset>
+
+        <div class="hinweisbox" role="note" aria-labelledby="hb-titel">
+          <h2 id="hb-titel">Gut zu wissen: Rücktritt und Sonderanfertigungen</h2>
+          <p>Stücke, die wir nach Ihren Vorgaben anfertigen – etwa mit Gravur, Ihrem Foto oder Ihrem Wunschtext – sind einmalig für Sie gemacht. Dafür gibt es gesetzlich kein Rücktrittsrecht (§ 18 Abs. 1 Z 3 FAGG).</p>
+          <p>Bei Standardartikeln ohne Personalisierung gilt das 14-tägige Rücktrittsrecht; die Details stehen in unserem Angebot. <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Gibt es Standardartikel? Text rechtlich prüfen; Link auf die Widerruf-Seite erst, wenn sie veröffentlicht ist]</span></p>
+          <p>Den Gesamtpreis nennen wir Ihnen im Angebot. <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Versand und Lieferzeit]</span></p>
+        </div>
+
+        <p class="datenschutz-hinweis">So gehen wir mit Ihren Angaben um: Wir verwenden sie nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="./datenschutz.html">Datenschutzerklärung</a>. Ihre Angaben werden nur in Ihr E-Mail-Programm übernommen, nicht auf dieser Seite gespeichert.</p>
+
+        <!-- ERWEITERUNG: Zahlung – später ggf. Zahlungslink erst NACH Auftragsbestätigung per E-Mail; hier keine Zahlung -->
+        <button class="btn btn-primary" type="submit">Anfrage vorbereiten (öffnet Ihr E-Mail-Programm)</button>
+        <p id="status" class="feld-hinweis" role="status"></p>
+      </form>
+    </div></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Kontakt</h2>
+        <address>
+          Almwirt Artelier<br>
+          Musterstraße 1 <span class="platzhalter" data-ph="strasse">[PLATZHALTER: echte Straße und Hausnummer]</span><br>
+          8990 Bad Aussee, Steiermark, Österreich<br>
+          <a href="mailto:info@example.com">info@example.com</a> <span class="platzhalter" data-ph="email">[PLATZHALTER: echte E-Mail-Adresse]</span>
+        </address>
+      </div>
+      <div>
+        <h2>Seiten</h2>
+        <ul>
+          <li><a href="./#produkte">Produkte</a></li>
+          <li><a href="./#handwerk">Handwerk</a></li>
+          <li><a href="./#ueber-uns">Über uns</a></li>
+          <li><a href="./#kontakt">Kontakt</a></li>
+          <li><a href="anfrage.html">Anfrage</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-unten">
+      <p>© 2026 Almwirt Artelier · Bad Aussee im Steirischen Salzkammergut</p>
+      <p>Testversion – Texte, Bilder und Angaben sind vorläufig.</p>
+    </div>
+  </footer>
+</body>
+</html>

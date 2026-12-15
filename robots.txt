@@ -1,0 +1,6 @@
+# TESTVERSION: alles sperren. Vor Livegang ersetzen durch:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://DOMAIN/sitemap.xml
+User-agent: *
+Disallow: /

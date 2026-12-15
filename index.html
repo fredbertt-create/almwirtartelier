@@ -1,20 +1,237 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-AT">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Almwirt Artelier – Test</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; background: #fafafa; }
-    h1 { color: #2C5F4A; }
-    .button { display: inline-block; background: #2C5F4A; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; margin-top: 20px; }
-    p { color: #333; }
-  </style>
-</head>
-<body>
-  <h1>Almwirt Artelier</h1>
-  <p>Testseite – CNC-Holzprodukte aus Bad Aussee</p>
-  <p>Hier kommt später der richtige Inhalt hin. Produkte, Bestellablauf und mehr.</p>
-  <a class="button" href="#">Produkte ansehen</a>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Almwirt Artelier – CNC-Holzprodukte aus Bad Aussee</title>
+  <meta name="description" content="CNC-gefräste Holzprodukte aus Bad Aussee im Ausseerland (Steiermark): Bilderrahmen, Trophäen, Andenken und Hochzeitsartikel – auch nach Maß.">
+  <!-- TEST-VERSION: vor Livegang "noindex" entfernen und canonical, og:url, og:image (1200×630) mit echter Domain ergänzen – siehe README, Checkliste -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2C5F4A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:site_name" content="Almwirt Artelier">
+  <meta property="og:title" content="Almwirt Artelier – CNC-Holzprodukte aus Bad Aussee">
+  <meta property="og:description" content="CNC-gefräste Holzprodukte aus Bad Aussee im Ausseerland (Steiermark): Bilderrahmen, Trophäen, Andenken und Hochzeitsartikel – auch nach Maß.">
+  <!-- Livegang (nach Domain-Entscheidung, siehe README): <link rel="canonical" href="https://DOMAIN/">, <meta property="og:url" content="https://DOMAIN/…">, <meta property="og:image" content="https://DOMAIN/img/og-image.jpg"> (1200×630, liegt bereit), <meta name="twitter:card" content="summary_large_image"> -->
+  <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/lora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js"></script>
+  <!-- JSON-LD: Werte mit [PLATZHALTER] vor Livegang durch echte Daten ersetzen oder Felder entfernen -->
+  <!-- ERWEITERUNG (vor Livegang): im JSON-LD "email", "telephone", "streetAddress" und "url" mit den vom Inhaber bestätigten Werten ergänzen. Bis dahin stehen bewusst keine Platzhalterwerte darin. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Almwirt Artelier",
+    "description": "CNC-gefräste Holzprodukte aus Bad Aussee im Ausseerland (Steirisches Salzkammergut).",
+    "address": {
+      "@type": "PostalAddress",
+      "postalCode": "8990",
+      "addressLocality": "Bad Aussee",
+      "addressRegion": "Steiermark",
+      "addressCountry": "AT"
+    },
+    "areaServed": ["Ausseerland", "Steirisches Salzkammergut", "Österreich"]
+  }
+  </script>
+</head><body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-current="page">
+        <img src="favicon.svg" alt="" width="32" height="32">Almwirt Artelier
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="./#produkte">Produkte</a></li>
+          <li><a href="./#handwerk">Handwerk</a></li>
+          <li><a href="./#ueber-uns">Über uns</a></li>
+          <li><a href="./#kontakt">Kontakt</a></li>
+          <li><a href="anfrage.html">Anfrage</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-titel">
+      <img class="hero-bild" src="img/hero.svg" alt="" width="1600" height="900" fetchpriority="high">
+      <div class="container">
+        <div class="hero-text">
+          <p class="eyebrow"><span class="eb-kurz">Bad Aussee · Ausseerland</span><span class="eb-lang">Werkstatt in Bad Aussee · Ausseerland</span></p>
+          <h1 id="hero-titel">Ihr Wunschstück aus Holz – gefräst in Bad Aussee</h1>
+          <p>Bilderrahmen, Pokale, Andenken und Hochzeitsstücke aus unserer Werkstatt im Ausseerland – ganz nach Ihren Wünschen.</p>
+          <div class="button-gruppe">
+            <a class="btn btn-primary" href="anfrage.html">Wunschstück anfragen</a>
+            <a class="btn btn-secondary" href="#produkte">Unsere Holzstücke</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="vertrauen"><div class="container">
+      <ul aria-label="Auf einen Blick">
+        <li>Gefertigt in Bad Aussee</li>
+        <li>Nach Ihrem Maß und Wunsch</li>
+        <!-- OFFEN – Inhaber bestätigen: dritter Punkt „Versand immer inklusive" erst nach Bestätigung (Versand inklusive? Länder?) – nicht als Tatsache veröffentlichen. -->
+      </ul>
+    </div></div>
+
+    <section class="produkte" id="produkte" aria-labelledby="produkte-titel">
+      <div class="container">
+        <h2 id="produkte-titel">Unsere Holzstücke</h2>
+        <p class="sektion-intro">Eine Auswahl aus der Werkstatt im Ausseerland – jedes Stück fertigen wir nach Ihren Wünschen.</p>
+        <!-- ERWEITERUNG: Shop/Zahlung – hier später Preise und Kauf-/Zahlungslink je Produktkarte (docs/ERWEITERUNG.md) -->
+        <div class="produkt-grid">
+          <!-- TODO Inhaber bestätigt Rubriken (Bilderrahmen, Trophäen & Pokale, Andenken Ausseerland, Hochzeit) -->
+          <article class="produkt-karte">
+            <img src="img/produkt-bilderrahmen.svg" alt="Illustration eines Bilderrahmens aus Holz" loading="lazy" width="800" height="600">
+            <div class="karte-inhalt">
+              <h3>Bilderrahmen</h3>
+              <p>Ihr schönstes Foto verdient einen Rahmen aus Holz. Wir fräsen ihn in Ihrem Format.</p>
+              <a class="karte-link" href="anfrage.html?produkt=bilderrahmen">Rahmen anfragen <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="produkt-karte">
+            <img src="img/produkt-trophaee.svg" alt="Illustration eines Pokals auf einem Holzsockel" loading="lazy" width="800" height="600">
+            <div class="karte-inhalt">
+              <h3>Trophäen &amp; Pokale</h3>
+              <p>Für Siege, Jubiläen und große Momente: Auszeichnungen aus Holz mit Ihrer Beschriftung – für Verein, Wettbewerb oder Feier.</p>
+              <a class="karte-link" href="anfrage.html?produkt=trophaee">Trophäen anfragen <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="produkt-karte">
+            <img src="img/produkt-andenken.svg" alt="Illustration eines Holzmagneten mit Bergmotiv" loading="lazy" width="800" height="600">
+            <div class="karte-inhalt">
+              <h3>Andenken Ausseerland</h3>
+              <p>Ein Stück Ausseerland zum Mitnehmen oder Verschenken: Magnete und Souvenirs mit Motiven aus unserer Heimat.</p>
+              <!-- OFFEN – Inhaber bestätigen: konkrete Motive (z. B. Berge, See, Narzisse) -->
+              <a class="karte-link" href="anfrage.html?produkt=andenken">Andenken anfragen <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="produkt-karte">
+            <img src="img/produkt-hochzeit.svg" alt="Illustration eines Holzherzens mit den Beispielnamen Anna und Jonas" loading="lazy" width="800" height="600">
+            <div class="karte-inhalt">
+              <h3>Hochzeit</h3>
+              <p>Damit der schönste Tag bleibt: Hochzeitsartikel aus Holz mit Namen und Datum, gefräst nach Ihren Wünschen.</p>
+              <a class="karte-link" href="anfrage.html?produkt=hochzeit">Hochzeit anfragen <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="hinweis-klein">Etwas anderes im Kopf? <a href="anfrage.html?produkt=sonder">Sonderanfertigung oder Wunschmaß anfragen</a></p>
+        <p class="hinweis-klein">Preise nennen wir im Angebot. Die Abbildungen sind Platzhalter-Illustrationen und werden durch Fotos der echten Stücke ersetzt. Die Rubriken sind vorläufig (Inhaber bestätigt).</p>
+      </div>
+    </section>
+
+    <!-- ERWEITERUNG: Tally – statische 3-Schritte-Erklärung; das Formular selbst liegt in anfrage.html -->
+    <section class="ablauf" id="anfrage" aria-labelledby="ablauf-titel">
+      <div class="container">
+        <h2 id="ablauf-titel">So läuft Ihre Anfrage ab</h2>
+        <ol class="schritte">
+          <li><span class="schritt-nr" aria-hidden="true">1</span><div><h3>Produkt wählen</h3><p>Bilderrahmen, Trophäe, Andenken, Hochzeitsartikel oder eine Sonderanfertigung.</p></div></li>
+          <li><span class="schritt-nr" aria-hidden="true">2</span><div><h3>Maße, Holz und Finish</h3><p>Teilen Sie uns Größe, Holzart und Oberfläche mit – oder lassen Sie sich beraten.</p></div></li>
+          <li><span class="schritt-nr" aria-hidden="true">3</span><div><h3>Text, Foto und Kontakt</h3><p>Gravurtext oder Foto-Vorlage dazu, ein paar Kontaktdaten – fertig.</p></div></li>
+        </ol>
+        <p class="ablauf-text">Die Anfrage ist unverbindlich: Sie erhalten ein Angebot per E-Mail. Ein Vertrag entsteht erst, wenn wir Ihren Auftrag bestätigen. <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Ablauf und Antwortzeit]</span></p>
+        <div class="hinweisbox" role="note" aria-labelledby="hb-titel">
+          <h3 id="hb-titel">Gut zu wissen: Rücktritt und Sonderanfertigungen</h3>
+          <p>Stücke, die wir nach Ihren Vorgaben anfertigen – etwa mit Gravur, Ihrem Foto oder Ihrem Wunschtext – sind einmalig für Sie gemacht. Dafür gibt es gesetzlich kein Rücktrittsrecht (§ 18 Abs. 1 Z 3 FAGG).</p>
+          <p>Bei Standardartikeln ohne Personalisierung können Sie innerhalb von 14 Tagen nach Erhalt zurücktreten. <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Gibt es Standardartikel? Text rechtlich prüfen; Link auf die Widerruf-Seite erst, wenn sie veröffentlicht ist]</span></p>
+        </div>
+        <p class="ablauf-cta"><a class="btn btn-primary" href="anfrage.html">Anfrage starten</a></p>
+        <p class="hinweis-klein">Die Anfrage öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht – es ist kein Online-Shop und es wird nichts bezahlt.</p>
+      </div>
+    </section>
+
+    <section class="handwerk" id="handwerk" aria-labelledby="handwerk-titel">
+      <div class="container zwei-spalten">
+        <img src="img/werkstatt-cnc.svg" alt="Illustration einer CNC-Fräse, die ein Holzbrett bearbeitet" loading="lazy" width="800" height="600">
+        <div>
+          <h2 id="handwerk-titel">Handwerk und CNC-Technik aus Bad Aussee</h2>
+          <p>In unserer Werkstatt in Bad Aussee, mitten im Steirischen Salzkammergut, übersetzen wir Ihre Idee in eine CNC-gefräste Form – genau, sauber und in Ihrem Maß. <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Danach schleifen und ölen wir jedes Stück von Hand – nur wenn zutreffend]</span></p>
+          <p>So entstehen Holzstücke für Zuhause, Verein und Feier. <span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Holzarten und Herkunft]</span></p>
+          <ul class="vorteile">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22V12"/><path d="M12 2 5 12h4l-3 5h12l-3-5h4z"/></svg>
+              Gefertigt in Bad Aussee
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+              Präzise CNC-Fertigung
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+              Individuell gestaltet
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ueber-uns" id="ueber-uns" aria-labelledby="ueber-titel">
+      <div class="container">
+        <h2 id="ueber-titel">Über Almwirt Artelier</h2>
+        <p>Grüß Gott bei Almwirt Artelier! Wir sind eine kleine Werkstatt in Bad Aussee in der Steiermark. Bei uns entstehen Holzstücke, die zur Region passen: schlicht, gut gemacht und für den Alltag gedacht.</p>
+        <p><span class="platzhalter">[PLATZHALTER: OFFEN – Inhaber bestätigen: Kurze Vorstellung der Person, Geschichte des Namens Almwirt Artelier, warum Holz – nur Belegbares; Foto nur mit Einwilligung]</span></p>
+        <p>Sie haben eine Idee oder eine Frage zu Maßen, Holzarten oder Lieferzeit? Schreiben Sie uns einfach – wir melden uns.</p>
+      </div>
+    </section>
+
+    <section class="cta-band" id="kontakt" aria-labelledby="kontakt-titel">
+      <div class="container">
+        <h2 id="kontakt-titel">Haben Sie eine Idee?</h2>
+        <p>Erzählen Sie uns, was Sie sich vorstellen. Wir melden uns mit einem Angebot.</p>
+        <!-- ERWEITERUNG: Tally/Formular – Ziel des Buttons später ggf. auf externes Formular ändern (docs/ERWEITERUNG.md) -->
+        <a class="btn btn-holz" href="anfrage.html">Wunschstück anfragen</a>
+        <p class="hinweis-klein">Oder direkt per E-Mail: <a href="mailto:info@example.com">info@example.com</a> <span class="platzhalter" data-ph="email">[PLATZHALTER: echte E-Mail-Adresse]</span></p>
+        <p class="hinweis-klein">Unverbindlich – ein Vertrag entsteht erst mit unserer Auftragsbestätigung. Wie wir mit Ihren Angaben umgehen, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Kontakt</h2>
+        <address>
+          Almwirt Artelier<br>
+          Musterstraße 1 <span class="platzhalter" data-ph="strasse">[PLATZHALTER: echte Straße und Hausnummer]</span><br>
+          8990 Bad Aussee, Steiermark, Österreich<br>
+          <a href="mailto:info@example.com">info@example.com</a> <span class="platzhalter" data-ph="email">[PLATZHALTER: echte E-Mail-Adresse]</span>
+        </address>
+      </div>
+      <div>
+        <h2>Seiten</h2>
+        <ul>
+          <li><a href="./#produkte">Produkte</a></li>
+          <li><a href="./#handwerk">Handwerk</a></li>
+          <li><a href="./#ueber-uns">Über uns</a></li>
+          <li><a href="./#kontakt">Kontakt</a></li>
+          <li><a href="anfrage.html">Anfrage</a></li>
+          <!-- ERWEITERUNG: Shop – hier später Link „Auch auf Etsy“ (nur Link, keine Einbettung) und AGB/Widerruf, sobald online verkauft wird -->
+        </ul>
+      </div>
+      <div>
+        <h2>Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-unten">
+      <p>© 2026 Almwirt Artelier · Bad Aussee im Steirischen Salzkammergut</p>
+      <p>Testversion – Texte, Bilder und Angaben sind vorläufig.</p>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,328 @@
+/* Almwirt Artelier – Test-Website v2 – gemeinsames Stylesheet (Design-Spezifikation v1)
+   Schriften: Lora + Nunito Sans, lokal gehostet (SIL OFL 1.1), siehe /fonts */
+
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/lora-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/nunito-sans-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --gruen-tanne:   #2C5F4A;
+  --gruen-dunkel:  #234C3B;
+  --gruen-salbei:  #8FA98F;
+  --holz-eiche:    #C8A27A;
+  --holz-honig:    #B9823F;
+  --holz-hell:     #E8D9C2;
+  --beige:         #F5EFE4;
+  --text-braun:    #3B2F25;
+  --creme:         #FFFDF8;
+
+  /* Design-Spezifikation v2: kontrastsichere Zusatzfarben (Text/Icons auf hellem Grund) */
+  --holz-text:     #7A5320;
+  --gruen-moos:    #4F7352;
+  --holz-nuss:     #6B4A32;
+
+  --radius: 10px;
+  --schatten: 0 4px 14px rgba(59, 47, 37, .08);
+  --max-breite: 1140px;
+  --sektion: clamp(3rem, 2rem + 4vw, 5rem);
+  --fs-h1: clamp(1.9rem, 1.3rem + 2.6vw, 2.9rem);
+  --fs-h2: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  --fs-h3: clamp(1.15rem, 1.05rem + .5vw, 1.35rem);
+  --kopfhoehe: 4.5rem;
+}
+
+/* Basis */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--kopfhoehe) + 1rem); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text-braun);
+  background: var(--beige);
+}
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--gruen-tanne);
+  margin: 0 0 1rem;
+  text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+section[id] { scroll-margin-top: 5.5rem; }
+main:focus { outline: none; }
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+input, select, textarea, button { font-size: 1rem; } /* >= 16 px: kein iOS-Zoom */
+p { margin: 0 0 1rem; }
+a { color: var(--gruen-tanne); text-underline-offset: .18em; }
+a:hover { color: var(--gruen-dunkel); text-decoration-thickness: 2px; }
+/* Fokus: Braun auf hellen Flächen (>= 9:1), Creme auf grünen/dunklen Flächen */
+a:focus-visible, button:focus-visible { outline: 3px solid var(--text-braun); outline-offset: 3px; border-radius: 4px; }
+
+.container { width: 100%; max-width: var(--max-breite); margin: 0 auto; padding: 0 1.25rem; }
+section { padding: var(--sektion) 0; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--gruen-tanne); color: var(--creme);
+  padding: .5rem 1rem; border-radius: 8px; z-index: 100;
+}
+.skip-link:focus { top: 1rem; color: var(--creme); outline-color: var(--text-braun); }
+
+/* Buttons (Spezifikation v1) */
+.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center;
+}
+.btn { font-family: "Nunito Sans", system-ui, sans-serif; font-weight: 600;
+  font-size: 1rem; padding: .85rem 1.75rem; border-radius: 8px; text-decoration: none;
+  border: 2px solid transparent; min-height: 44px; transition: background .2s, color .2s, transform .2s; }
+.btn:hover { transform: translateY(-1px); }
+
+.btn-primary { background: var(--gruen-tanne); color: var(--creme); }
+.btn-primary:hover { background: var(--gruen-dunkel); color: var(--creme); }
+
+.btn-secondary { background: transparent; color: var(--gruen-tanne); border-color: var(--gruen-tanne); }
+.btn-secondary:hover { background: var(--gruen-tanne); color: var(--creme); }
+
+.btn-holz { background: var(--holz-eiche); color: var(--text-braun); }
+/* Abweichung v1: Hover Honig + Creme hatte nur ~3,3:1 Kontrast (WCAG AA verlangt 4,5:1) -> hell + braun */
+.btn-holz:hover { background: var(--holz-hell); color: var(--text-braun); }
+
+.hero .btn-primary { background: var(--creme); color: var(--gruen-tanne); }
+.hero .btn-primary:hover { background: var(--holz-hell); color: var(--gruen-dunkel); }
+.hero .btn-secondary { color: var(--creme); border-color: var(--creme); }
+.hero .btn-secondary:hover { background: var(--creme); color: var(--gruen-tanne); }
+.hero a:focus-visible, .cta-band a:focus-visible, .site-footer a:focus-visible, .cta-band .btn:focus-visible { outline-color: var(--creme); }
+.cta-band a:not(.btn) { color: var(--creme); }
+.cta-band a:not(.btn):hover { color: var(--holz-hell); }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--beige);
+  border-bottom: 3px solid var(--holz-eiche); /* Holzleiste (Design v2) */
+}
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: var(--kopfhoehe); }
+.logo { display: inline-flex; align-items: center; gap: .6rem;
+  font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 1.4rem;
+  color: var(--gruen-tanne); text-decoration: none; }
+.logo img { width: 2rem; height: 2rem; }
+.logo:hover { color: var(--gruen-dunkel); }
+
+.nav-toggle { display: none; }
+.js .nav-toggle:focus-visible { outline-color: var(--text-braun); }
+/* Ohne JavaScript: Navigation immer sichtbar (umbrechende Linkzeile) */
+.site-nav { width: 100%; }
+.site-nav ul { list-style: none; margin: 0; padding: 0 0 .75rem; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.site-nav a { display: flex; align-items: center; min-height: 44px; padding: .4rem 0; font-weight: 600; text-decoration: none; color: var(--gruen-tanne);
+  border-bottom: 2px solid transparent; }
+.site-nav a:hover { color: var(--gruen-dunkel); border-bottom-color: var(--holz-eiche); }
+.site-nav a[aria-current] { border-bottom-color: var(--gruen-tanne); }
+
+/* Mit JavaScript (Klasse .js am <html>): einklappbares Menü auf Mobilgeräten */
+.js .nav-toggle {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+  width: 2.75rem; height: 2.75rem; padding: .6rem;
+  background: transparent; border: 0; border-radius: 8px; cursor: pointer;
+}
+.js .nav-toggle span { display: block; height: 2px; width: 100%; background: var(--gruen-tanne); border-radius: 2px; transition: transform .2s, opacity .2s; }
+.js .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.js .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.js .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.js .site-nav {
+  display: none; position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--beige); border-bottom: 1px solid var(--holz-eiche); box-shadow: var(--schatten);
+}
+.js .site-nav.offen { display: block; }
+.js .site-nav ul { flex-direction: column; gap: 0; padding: .5rem 1.25rem 1rem; }
+.js .site-nav a { padding: .7rem 0; }
+
+/* Hero (Design v2: mobile-first, feste Mindesthöhe statt vh) */
+.hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 34rem;
+  color: var(--creme); background: var(--gruen-dunkel); overflow: hidden; }
+.hero-bild { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  /* mobil: durchgehend dunkel (Creme-Text >= 4,5:1 auch auf hellem Foto), ab 900px Verlauf von links */
+  background: rgba(35, 76, 59, .82); }
+.hero .container { padding-block: 2.5rem; }
+.hero-text { max-width: 36rem; }
+.hero h1 { color: var(--creme); }
+.hero p { font-size: 1.05rem; margin-bottom: 1.5rem; }
+.eb-lang { display: none; }
+.eyebrow { font-weight: 600; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .75rem !important; color: var(--holz-hell); }
+.button-gruppe { display: grid; gap: .75rem; }
+.button-gruppe .btn { text-align: center; min-height: 44px; }
+
+/* Vertrauensleiste unter dem Hero */
+.vertrauen { background: var(--holz-hell); border-bottom: 1px solid var(--holz-eiche); padding: 1rem 0; }
+.vertrauen ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem 2rem; font-weight: 600; }
+.vertrauen li { display: flex; align-items: center; gap: .5rem; }
+.vertrauen li::before { content: ""; flex: 0 0 .6rem; height: .6rem; border-radius: 50%; background: var(--gruen-moos); }
+
+/* Produktvorschau */
+.produkte { background: var(--beige); }
+.produkte h2 { text-align: center; margin-bottom: .5rem; }
+.sektion-intro { text-align: center; max-width: 40rem; margin: 0 auto 2rem; }
+.produkt-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 600px) {
+  .produkt-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .produkt-karte img { aspect-ratio: 4 / 3; }
+  .hero { min-height: 30rem; }
+  .hero p { font-size: 1.15rem; }
+  .button-gruppe { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .button-gruppe .btn { min-width: 12rem; }
+  .vertrauen ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 3rem; }
+  .eb-kurz { display: none; }
+  .eb-lang { display: inline; }
+}
+.produkt-karte { display: flex; flex-direction: column; background: var(--creme);
+  border: 1px solid var(--holz-eiche); border-radius: var(--radius); box-shadow: var(--schatten); overflow: hidden; }
+.produkt-karte img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--holz-hell); }
+.karte-inhalt { padding: 1.25rem 1.25rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.karte-inhalt p { flex: 1; }
+.produkt-karte h3::after { content: ""; display: block; width: 2.5rem; height: 3px; margin-top: .5rem; background: var(--holz-eiche); border-radius: 2px; }
+.karte-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--gruen-tanne); }
+.karte-link:hover { color: var(--gruen-dunkel); text-decoration: underline; }
+.hinweis-klein { font-size: .9rem; text-align: center; margin: 1.5rem 0 0; }
+.hinweis-klein a { display: inline-block; padding: .5rem 0; }
+
+/* Anfrage-Ablauf (statisch) */
+.ablauf { background: var(--creme); }
+.ablauf h2 { text-align: center; }
+.schritte { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 1.25rem; counter-reset: s; }
+.schritte li { display: flex; gap: 1rem; align-items: flex-start; }
+.schritte h3 { margin-bottom: .25rem; font-size: 1.15rem; }
+.schritte p { margin: 0; }
+.schritt-nr { flex: 0 0 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--gruen-tanne); color: var(--creme);
+  display: inline-flex; align-items: center; justify-content: center; font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 1.2rem; }
+.ablauf-text { text-align: center; max-width: 40rem; margin: 0 auto 1.25rem; }
+.hinweisbox { background: var(--holz-hell); color: var(--text-braun); border-radius: var(--radius); padding: 1rem 1.25rem; max-width: 44rem; margin: 0 auto 1.5rem; }
+.hinweisbox p { margin: 0 0 .75rem; }
+.hinweisbox p:last-child { margin-bottom: 0; }
+.hinweisbox h2, .hinweisbox h3 { font-size: var(--fs-h3); margin-bottom: .5rem; }
+.ablauf-cta { text-align: center; margin: 0; }
+@media (min-width: 900px) { .schritte { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+
+/* Handwerk */
+.handwerk { background-color: var(--holz-hell);
+  background-image: repeating-linear-gradient(93deg, rgba(122,83,32,.05) 0 2px, transparent 2px 11px); }
+.ueber-uns { background: var(--creme); }
+.ueber-uns .container { max-width: 50rem; }
+.ueber-uns h2 { text-align: center; }
+.zwei-spalten { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+.handwerk img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: var(--schatten); background: var(--holz-eiche); }
+.vorteile { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .85rem; }
+.vorteile li { display: flex; align-items: center; gap: .75rem; font-weight: 600; }
+/* Salbei auf Hellholz hatte nur ~2:1 -> Tanne für Icons */
+.vorteile svg { flex-shrink: 0; width: 1.6rem; height: 1.6rem; color: var(--gruen-moos); }
+
+/* CTA-Band */
+.cta-band { background: var(--gruen-tanne); color: var(--creme); text-align: center; border-top: 6px solid var(--holz-eiche); }
+.cta-band h2 { color: var(--creme); }
+.cta-band p { margin-bottom: 1.75rem; }
+
+/* Footer */
+.site-footer { border-top: 6px solid var(--holz-nuss); background: var(--gruen-dunkel); color: var(--creme); font-size: .95rem; padding: 3rem 0 1.5rem; }
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.site-footer h2 { font-size: 1.1rem; color: var(--creme); margin-bottom: .75rem; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: 0; }
+.site-footer li a { display: inline-block; padding: .6rem 0; }
+.site-footer a { color: var(--creme); }
+.site-footer a:hover { color: var(--holz-hell); }
+.site-footer a[aria-current] { font-weight: 600; text-decoration-thickness: 2px; }
+.site-footer address { font-style: normal; }
+.site-footer address a { display: inline-block; padding: .6rem 0; }
+.footer-unten { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(143,169,143,.5); text-align: center; font-size: .9rem; }
+.footer-unten p { margin: 0 0 .25rem; }
+
+/* Platzhalter (sichtbar markiert, bis echte Daten eingetragen sind) */
+.platzhalter { background: #FFF1B8; color: var(--text-braun); padding: 0 .3em; border-radius: 3px; font-weight: 600; }
+.site-footer .platzhalter { color: var(--text-braun); }
+
+/* Rechtstexte */
+.seite-kopf { background: var(--holz-hell); padding: 2.5rem 0 1.5rem; border-bottom: 1px solid var(--holz-eiche); }
+.seite-kopf h1 { margin-bottom: 0; }
+.rechtstext { padding: 2rem 0 var(--sektion); }
+.rechtstext .container { max-width: 50rem; }
+.rechtstext h2 { margin-top: 2.25rem; font-size: 1.35rem; }
+.rechtstext h3 { margin-top: 1.5rem; font-size: 1.1rem; }
+.rechtstext dl { margin: 0 0 1rem; }
+.rechtstext dt { font-weight: 600; margin-top: .9rem; }
+.rechtstext dd { margin: 0; overflow-wrap: anywhere; }
+.rechtstext ul { padding-left: 1.25rem; }
+.warnbox, .hinweis-entwurf { background: var(--creme); border: 2px solid var(--holz-honig); border-left-width: 8px; border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+.warnbox p:last-child { margin-bottom: 0; }
+
+/* Desktop ab 900px (Burger bis 899px; 4 Karten ab 1200px) */
+@media (min-width: 900px) {
+  .rechtstext h2 { font-size: 1.5rem; }
+  .site-header .header-inner { flex-wrap: nowrap; }
+  .site-nav, .js .site-nav { display: block; position: static; width: auto; background: none; border: 0; box-shadow: none; }
+  .site-nav ul, .js .site-nav ul { flex-direction: row; flex-wrap: nowrap; gap: 1.5rem; padding: 0; }
+  .site-nav a, .js .site-nav a { padding: 0; min-height: 44px; display: inline-flex; align-items: center; }
+  .js .nav-toggle { display: none; }
+  .hero { min-height: 36rem; }
+  .hero-bild { object-position: 70% 50%; }
+  .hero .container { padding-block: 3.5rem; }
+  .hero::after { background: linear-gradient(90deg, rgba(35,76,59,.88) 0%, rgba(35,76,59,.7) 45%, rgba(35,76,59,.2) 100%); }
+  .zwei-spalten { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1200px) {
+  .produkt-grid { grid-template-columns: repeat(4, 1fr); }
+  .hero { min-height: 40rem; }
+  .produkt-karte h3 { min-height: calc(2.6em + 12px); } /* gleiche Titelhöhe, auch wenn ein Titel umbricht */
+  .site-nav ul, .js .site-nav ul { gap: 2rem; }
+}
+@media (max-height: 500px) { .site-header { position: static; } } /* niedriges Querformat */
+@media (hover: none) { .btn:hover { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .js .nav-toggle span { transition: none; }
+  .btn:hover { transform: none; }
+}
+
+@media print {
+  .site-header, .skip-link, .hero-bild, .cta-band .btn { display: none; }
+  body { background: #fff; }
+}
+
+/* ---- Anfrage-Formular (anfrage.html) ---- */
+/* ERWEITERUNG: Tally/Formular – Stil bleibt gültig, wenn ein anderes Backend angebunden wird */
+:root { --fehler: #8A1C1C; } /* Fehlertext/-rahmen: 8,6:1 auf Creme, nicht Honig/Eiche */
+.anfrage { padding: 2rem 0 var(--sektion); }
+.anfrage .container { max-width: 44rem; }
+.anfrage-form fieldset { min-width: 0; border: 2px solid var(--holz-eiche); border-radius: var(--radius); background: var(--creme); margin: 0 0 1.5rem; padding: 1rem 1.25rem 1.25rem; }
+.anfrage-form legend { font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--gruen-tanne); padding: 0 .5rem; }
+.optionen { display: grid; gap: .25rem; }
+.option { display: flex; align-items: center; gap: .75rem; min-height: 44px; }
+.option input { width: 1.4rem; height: 1.4rem; accent-color: var(--gruen-tanne); flex-shrink: 0; }
+.feld { margin-bottom: 1rem; }
+.feld label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.feld input[type=text], .feld input[type=email], .feld input[type=tel], .feld select, .feld textarea {
+  width: 100%; min-height: 44px; padding: .6rem .75rem; font: inherit; color: var(--text-braun);
+  background: var(--creme); border: 2px solid var(--text-braun); border-radius: 8px; }
+.feld input:focus-visible, .feld select:focus-visible, .feld textarea:focus-visible, .optionen input:focus-visible { outline: 3px solid var(--text-braun); outline-offset: 2px; }
+.pflicht { font-weight: 400; font-size: .9rem; }
+.feld-hinweis { font-size: .9rem; margin: .35rem 0 0; }
+.fehler { color: var(--fehler); font-weight: 600; font-size: .95rem; margin: .35rem 0 0; }
+.fehler::before { content: "Fehler: "; }
+.fehler[hidden], .fehler-summary[hidden] { display: none; }
+.fehler-summary { border: 2px solid var(--fehler); border-radius: var(--radius); background: var(--creme); color: var(--fehler); font-weight: 600; padding: .75rem 1rem; margin-bottom: 1.5rem; }
+.ungueltig, .feld input.ungueltig { border-color: var(--fehler); }
+.feld input.ungueltig { border-width: 3px; }
+.optionen.ungueltig { border: 3px solid var(--fehler); border-radius: 8px; padding: .25rem .5rem; }
+.foto-weg { border-left: 8px solid var(--holz-eiche); padding-left: 1rem; margin-bottom: 1rem; }
+.datenschutz-hinweis { font-size: .95rem; }
+.anfrage-form .btn { cursor: pointer; font-size: 1rem; }
