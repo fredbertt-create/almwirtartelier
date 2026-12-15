@@ -47,6 +47,14 @@ Startseite ohne Cache: ca. 106 KB roh, ca. 67 KB mit gzip (HTML 14 KB, CSS 17 KB
 
 Eigener `<title>` (Muster: „Seite – Almwirt Artelier“, Startseite: „Almwirt Artelier – CNC-Holzprodukte aus Bad Aussee“) und `description` je Seite, `lang="de-AT"`, Open-Graph (Titel, Beschreibung, Typ, Locale, Site-Name), JSON-LD `LocalBusiness` auf der Startseite. **Bewusst noch nicht gesetzt:** `canonical`, `og:url`, `og:image`, `twitter:card` (kein Domainname) – als Kommentar im `<head>` vorbereitet; `img/og-image.jpg` (1200×630, 24 KB) liegt bereit. Sitemap-Vorlage: `docs/sitemap.xml.template`.
 
+## 404-Seite: absolute Pfade (GitHub Pages)
+
+Die `404.html` verwendet absolute Pfade mit dem Präfix `/almwirtartelier/` (CSS, JS, Schriften, Favicon, Bilder, Navigation), weil GitHub Pages sie unter beliebigen Pfaden ausliefert (z. B. `/a/b/c`) und relative Pfade dort ins Leere liefen. Ein `<base>`-Tag ist wegen der CSP (`base-uri 'none'`) nicht erlaubt. **Bei einer eigenen Domain muss das Präfix `/almwirtartelier/` in der `404.html` durch `/` ersetzt werden** (z. B. `sed -i 's#/almwirtartelier/#/#g' 404.html`).
+
+## Kontaktdaten (Stand 15.12.2026)
+
+Aus der verlinkten Datenschutzerklärung des Linktrees übernommen: Name Martin Köberl, Alte Salzstraße 4, 8990 Bad Aussee, Telefon +43 660 6534223, E-Mail koeberl.mar@gmail.com. Weiterhin offen (Platzhalter): Rechtsform, Gewerbe, Gewerbebehörde, UID, Firmenbuch, Kammer, Domain.
+
 ## Kontaktdaten zentral setzen
 
 Platzhalter-Tokens im Code: `info@example.com`, `+43 000 0000000`, `Musterstraße 1`, `https://www.example.com/`. Nach Bestätigung durch den Inhaber:
