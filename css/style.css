@@ -355,6 +355,7 @@ section { padding: var(--sektion) 0; }
 .fakten dt { font-weight: 600; margin-top: .6rem; }
 .fakten dd { margin: 0; }
 .quelle { font-size: .85rem; }
+.preis-hinweis { font-size: .9rem; margin: 0 0 1rem; }
 @media (min-width: 900px) {
   .produkt-artikel { grid-template-columns: 2fr 3fr; gap: 2.5rem; align-items: start; }
 }

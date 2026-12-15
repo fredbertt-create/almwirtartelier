@@ -88,15 +88,31 @@
       setFehler(f, document.getElementById(errId), ok ? "" : f.getAttribute("data-fehler"));
       return ok;
     }
+    function pruefeBilder() {   // Upload: max. Anzahl, Größe je Datei, nur JPG/PNG/HEIC
+      var f = document.getElementById("bilder"); if (!f) return true;
+      var files = f.files || [], text = "";
+      var maxN = parseInt(f.getAttribute("data-max-anzahl"), 10) || 5, maxMb = parseFloat(f.getAttribute("data-max-mb")) || 10;
+      if (!f.disabled && files.length) {
+        if (files.length > maxN) text = "Bitte wählen Sie höchstens " + maxN + " Bilder aus (gewählt: " + files.length + ").";
+        for (var i = 0; !text && i < files.length; i++) {
+          if (!/\.(jpe?g|png|heic)$/i.test(files[i].name)) text = "„" + files[i].name + "“ ist kein JPG-, PNG- oder HEIC-Bild.";
+          else if (files[i].size > maxMb * 1024 * 1024) text = "„" + files[i].name + "“ ist größer als " + maxMb + " MB. Bitte verkleinern Sie das Bild.";
+        }
+      }
+      setFehler(f, document.getElementById("e-bilder"), text);
+      return !text;
+    }
     var pruefer = [
       { id: "produkt-gruppe", fokus: function () { return form.querySelector('input[name="produkt"]:not([disabled])'); }, test: pruefeProdukt },
       { id: "wunschmass", fokus: function () { return document.getElementById("wunschmass"); }, test: function () { return pruefeOptional("wunschmass", "e-wunschmass", /\d+\s*[x×]\s*\d+/i); } },
+      { id: "bilder", fokus: function () { return document.getElementById("bilder"); }, test: pruefeBilder },
       { id: "name", fokus: function () { return document.getElementById("name"); }, test: function () { return pruefeText("name", "e-name", "text"); } },
       { id: "mail", fokus: function () { return document.getElementById("mail"); }, test: function () { return pruefeText("mail", "e-mail", "mail"); } },
       { id: "tel", fokus: function () { return document.getElementById("tel"); }, test: function () { return pruefeOptional("tel", "e-tel", /^[0-9 +()\/-]{5,}$/); } }
     ];
     form.addEventListener("change", function (e) {
-      if (e.target.name === "produkt") { pruefeProdukt(); felderZeigen(); }
+      if (e.target.name === "produkt") { pruefeProdukt(); felderZeigen(); pruefeBilder(); }
+      if (e.target.id === "bilder") pruefeBilder();
     });
     ["name", "mail", "wunschmass", "tel"].forEach(function (id) {
       document.getElementById(id).addEventListener("blur", function () { pruefer.filter(function (p) { return p.id === id; })[0].test(); });

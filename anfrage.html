@@ -126,13 +126,14 @@
           </div>
           <div class="feld" data-fuer="relief magneten sonder">
             <label for="bilder">Bild hochladen <span class="fuer-hinweis">(Relief-Bild, eigenes Magnet-Motiv, Sonderanfertigung)</span></label>
-            <input id="bilder" name="bilder" type="file" accept="image/*" multiple aria-describedby="h-bilder">
+            <input id="bilder" name="bilder" type="file" accept=".jpg,.jpeg,.png,.heic,image/jpeg,image/png,image/heic" multiple aria-describedby="h-bilder" data-max-anzahl="5" data-max-mb="10">
             <div id="h-bilder">
               <p class="feld-hinweis" data-fuer="relief">Für Ihr Relief: Foto, Zeichnung, Gemälde oder Hochzeitsbild – daraus wird Ihr Holzrelief.</p>
               <p class="feld-hinweis" data-fuer="magneten">Eigenes Motiv (ab 10 Stück): Laden Sie eine 2-färbige Grafik oder eine Konturenzeichnung hoch. Innerhalb von 2 Werktagen bekommen Sie eine digitale Vorschau. Nicht alle Motive sind machbar, manche müssen stark vereinfacht werden.</p>
               <p class="feld-hinweis" data-fuer="sonder">Skizze, Foto oder Vorlage Ihrer Idee.</p>
-              <p class="feld-hinweis">Mehrere Bilder möglich. Bitte nur Bilder senden, an denen Sie die Rechte haben.</p>
+              <p class="feld-hinweis">Höchstens 5 Bilder, je bis 10 MB, als JPG, PNG oder HEIC. Bitte nur Bilder senden, an denen Sie die Rechte haben.</p>
             </div>
+            <p class="fehler" id="e-bilder" hidden></p>
           </div>
         </fieldset>
 
@@ -164,7 +165,7 @@
       <section class="hinweisbox hinweise" id="hinweise" aria-labelledby="hinweise-titel">
         <h2 id="hinweise-titel">Weitere Hinweise</h2>
         <h3>Antwort und Ablauf</h3>
-        <p>Nach Ihrer Anfrage erhalten Sie innerhalb von 2 Werktagen entweder eine Rechnung (bei Lagerware und kleinen Personalisierungen) oder eine E-Mail mit einer digitalen Vorschau sowie Infos zu Produktions- und Versandzeiten. Bei Sonderanfertigungen kann es länger dauern.</p>
+        <p>Nach Ihrer Anfrage erhalten Sie innerhalb von 2 Werktagen ein Angebot (bei Lagerware mit Preis und Versandkosten) oder eine digitale Vorschau mit Infos zu Produktions- und Versandzeiten. Erst wenn Sie annehmen und wir den Auftrag bestätigen, kommt ein Vertrag zustande; die Rechnung folgt mit der Auftragsbestätigung. Bei Sonderanfertigungen kann es länger dauern.</p>
         <h3>Zahlung</h3>
         <p>Zahlung per Überweisung oder bar bei Selbstabholung.</p>
         <h3>Versand und Abholung</h3>
