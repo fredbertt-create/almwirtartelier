@@ -80,7 +80,7 @@
         box.hidden = !zeigen;
         if (zeigen) {
           box.querySelector(".farbpunkt").className = "farbpunkt fp-" + slug(farbe.value);
-          box.querySelector(".farbbeispiel-text").textContent = "Farbbeispiel: " + farbe.value;
+          box.querySelector(".farbbeispiel-text").textContent = "Farbbeispiel: " + farbe.value + " – am Bildschirm kann die Farbe abweichen.";
         }
       }
     }
@@ -189,6 +189,9 @@
       var t = e.target;
       if (t.name === "produkte[]") {
         abschnittZeigen(t);
+        // Ansage nur bei Nutzer-Aktion (nicht beim Laden / ?produkt=-Vorauswahl)
+        var sekT = $("d-" + t.getAttribute("data-key")), titel = sekT && sekT.querySelector(".details-titel");
+        if (titel) status.textContent = "Abschnitt " + titel.textContent.trim() + (t.checked ? " eingeblendet" : " ausgeblendet");
         if (leerHinweis) leerHinweis.hidden = boxen.some(function (x) { return x.checked; });
         if (!gruppe.hidden && $("e-produkt").textContent) pruefeProdukt();
       }
