@@ -44,11 +44,10 @@ p{margin:0 0 1em;max-width:56ch}
 .btn-linie:hover{background:#F5EFE4;color:#234C3B;border-color:#234C3B}
 .textlink{font-weight:500;text-decoration:none;border-bottom:1px solid #C8A27A;padding-bottom:2px}
 .aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:1.6em}
-.foto-platzhalter{margin:0;background:#E6DCCB;border:1px solid #D6C8B4;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
 .foto{margin:0;border:1px solid #D6C8B4;aspect-ratio:3/2;overflow:hidden}
 .foto picture,.foto img{display:block;width:100%;height:100%;object-fit:cover}
-.foto-platzhalter figcaption{font-size:13px;color:#5E4F41;line-height:1.45}
 .ph-32{aspect-ratio:3/2}
+.ph-23{aspect-ratio:2/3}
 .foto-hero{aspect-ratio:1153/1400;width:min(100%,calc(min(78vh,720px)*1153/1400))}
 .abschnitt{padding-block:56px;border-top:2px solid #CBBBA3}
 .wechsel{background:#E8DEC9}
@@ -57,12 +56,17 @@ p{margin:0 0 1em;max-width:56ch}
 .sekundaer{color:#5E4F41}
 .karten{display:grid;gap:20px;margin-top:32px}
 .karte{background:#FAF6EE;border:1px solid #D6C8B4;border-radius:2px;padding:0 0 22px}
-.karte .foto,.karte .foto-platzhalter{border-width:0 0 1px;margin-bottom:18px}
+.karte .foto{border-width:0 0 1px;margin-bottom:18px}
 .karte h3,.karte p{margin-inline:20px}
 .karte p{color:#3B2F25;margin-bottom:0}
+.ausblick{margin-top:28px;background:#FAF6EE;border:1px solid #D6C8B4;padding:24px 20px}
+.ausblick p{margin-bottom:.6em}
+.ausblick .hinweis{margin:0;color:#5E4F41}
+.einblicke{margin-top:40px;padding-top:20px;border-top:1px solid #D6C8B4}
+.einblick-raster{display:grid;gap:20px}
+.einblick{margin:0}
+.einblick figcaption{margin-top:8px;font-size:.92rem;color:#5E4F41;line-height:1.45}
 .infozeile{margin-top:28px;padding-top:18px;border-top:1px solid #D6C8B4;color:#5E4F41}
-.fakten{list-style:none;margin:40px 0 0;padding:20px 0 0;border-top:1px solid #D6C8B4;display:grid;gap:12px;font-weight:500}
-.fakten span{display:block;font-weight:400;color:#5E4F41;margin-top:2px}
 .kontakt-box{background:#FAF6EE;border:1px solid #D6C8B4;border-radius:2px;padding:24px 20px}
 .kontakt-box .aktionen{margin-top:0}
 .schritte{list-style:none;counter-reset:s;margin:24px 0;padding:18px 0 0;border-top:1px solid #D6C8B4}
@@ -97,9 +101,9 @@ p{margin:0 0 1em;max-width:56ch}
 .c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}
 .hero .c5{order:1}.hero .foto{order:2}
 .karten{grid-template-columns:1fr 1fr;gap:28px}
-.fakten{grid-template-columns:repeat(3,1fr);gap:0}
-.fakten li+li{border-left:1px solid #D6C8B4;padding-left:24px}
 .kontakt-box{padding:36px}
+.raster-a{grid-template-columns:1fr 1fr}
+.raster-b{grid-template-columns:repeat(3,1fr)}
 .recht{padding-block:72px 88px}
 }
 @media (max-width:389px){.kopf .wrap{padding-inline:12px}.kopf-innen{gap:8px}.marke{gap:8px}.wortmarke{font-size:1rem}.pension-link{padding-left:8px;font-size:.8rem;gap:4px}.pension-link svg{width:15px;height:15px}.menue summary{padding:6px 8px}}
