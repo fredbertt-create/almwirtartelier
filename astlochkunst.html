@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ausseer Astlochkunst (Ausseer ALK) · Almwirt Artelier</title>
+<meta name="description" content="Ausseer Astlochkunst (Ausseer ALK) aus der Werkstatt von Martin Köberl in Bad Aussee. In Vorbereitung.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf kopf-unter">
+  <div class="wrap kopf-innen">
+    <div class="marke"><a class="wortmarke" href="index.html">Almwirt Artelier</a><a class="pension-link" href="index.html#produkte">← Zurück zur Übersicht</a></div>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="index.html#produkte">Produkte</a>
+      <a href="index.html#werkstatt">Werkstatt</a>
+      <a href="index.html#kontakt">Kontakt</a>
+      <a class="btn" href="#anfrage">Direkt anfragen</a>
+    </nav>
+    <details class="menue">
+      <summary>Menü</summary>
+      <nav class="mobil-nav" aria-label="Hauptnavigation mobil">
+      <a href="index.html#produkte">Produkte</a>
+      <a href="index.html#werkstatt">Werkstatt</a>
+      <a href="index.html#kontakt">Kontakt</a>
+      <a class="btn" href="#anfrage">Direkt anfragen</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="inhalt">
+<section class="hero" aria-labelledby="hero-titel">
+  <div class="wrap raster">
+    <figure class="foto-platzhalter ph-32 c7"><p>In Vorbereitung – die ersten Fotos aus meiner Werkstatt folgen bald.</p></figure>
+    <div class="c5">
+      <p class="overline">PRODUKTE · BAD AUSSEE</p>
+      <h1 id="hero-titel">Ausseer Astlochkunst (Ausseer ALK)</h1>
+      <p>Ausseer Astlochkunst ist echtes Ausseer Holzhandwerk rund um natürliche Astlöcher. Ich bereite die ersten Stücke in meiner Werkstatt vor.</p>
+      <div class="aktionen">
+        <a class="textlink" href="#anfrage">Direkt anfragen ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="anfrage" aria-labelledby="anfrage-titel">
+  <div class="wrap raster">
+    <div class="c5">
+      <p class="overline">ANFRAGE</p>
+      <h2 id="anfrage-titel">Direkt anfragen</h2>
+      <p>Du bekommst von mir eine ehrliche Rückmeldung mit Fixpreis und Lieferzeit. Bezahlen kannst Du einfach per Überweisung (mit QR-Code auf der Rechnung) oder bar bei Abholung in Bad Aussee.</p>
+    </div>
+    <div class="kontakt-box c7">
+      <div class="feld">
+        <label for="variante">Variante / Größe</label>
+        <select id="variante" name="variante"><option>Vormerkung</option><option>Anfrage zu Ausseer Astlochkunst</option></select>
+      </div>
+      <div class="feld">
+        <label for="holz">Holzart / Farbe</label>
+        <select id="holz" name="holz"><option>Lärche</option><option>Fichte</option></select>
+      </div>
+      <div class="feld">
+        <label for="wunsch">Wunschtext, Motiv oder Stückzahl (optional)</label>
+        <textarea id="wunsch" name="wunsch" rows="3"></textarea>
+      </div>
+      <p class="sekundaer foto-hinweis">Dein Wunschfoto kannst Du im geöffneten E-Mail-Fenster einfach direkt anhängen.</p>
+      <div class="aktionen">
+        <a class="btn" id="mailto-btn" href="mailto:artelier@almwirt.at?subject=Anfrage%20Ausseer%20Astlochkunst">Anfrage per E-Mail öffnen</a>
+        <a class="btn btn-linie" href="tel:+436606534223">Anrufen (+43 660 6534223)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt wechsel" aria-labelledby="weitere-titel">
+  <div class="wrap">
+    <h2 id="weitere-titel">Weitere Kategorien</h2>
+    <div class="weitere">
+      <a href="wandtafeln.html">Wandtafeln &amp; 3D-Holzreliefs →</a>
+      <a href="holzschalen.html">Holzschalen &amp; Geschenke →</a>
+      <a href="gedenkstuecke.html">Gedenkstücke →</a>
+      <a href="souvenirs.html">Edel-Holzmagnete &amp; Souvenirs →</a>
+      <a href="fruehling.html">Frühling 2027: Garten &amp; Ostern →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="fuss">
+  <div class="wrap"><p class="credit">Werkstatt- und Produktfotos: Herzlichen Dank an <a href="https://www.instagram.com/kiss_eszt3r/" target="_blank" rel="noopener noreferrer">@kiss_eszt3r</a></p></div>
+  <div class="wrap fuss-innen">
+    <p>© Almwirt Artelier · Martin Köberl · Bad Aussee</p>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(()=>{const b=document.getElementById('mailto-btn'),base=b.getAttribute('href');
+const ids=['variante','holz','wunsch'];
+const upd=()=>{const v=ids.map(id=>document.getElementById(id).value);
+b.href=base+'&body='+encodeURIComponent('Variante / Größe: '+v[0]+'\nHolzart / Farbe: '+v[1]+'\nWunschtext, Motiv oder Stückzahl: '+v[2])};
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',upd);el.addEventListener('change',upd)});
+b.addEventListener('click',upd)})();
+</script>
+</body>
+</html>
