@@ -129,3 +129,6 @@ p{margin:0 0 1em;max-width:56ch}
 .weitere a{display:block;background:#FAF6EE;border:1px solid #D6C8B4;padding:14px 16px;text-decoration:none;color:#2C5F4A;font-weight:500}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:520px){.kopf-unter .kopf-innen{height:auto;min-height:56px;padding-block:8px}.kopf-unter .marke{flex-direction:column;align-items:flex-start;gap:2px}.kopf-unter .pension-link{border-left:0;padding-left:0;white-space:normal}}
+.mail-hinweis{margin:12px 0 0;font-size:.9rem}
+.feld label.feld-check{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer}
+.feld-check input{width:18px;height:18px;accent-color:#2C5F4A;margin:0;flex:0 0 auto}

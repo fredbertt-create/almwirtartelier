@@ -72,7 +72,10 @@
     <div class="kontakt-box c7">
       <div class="feld">
         <label for="variante">Variante / Größe</label>
-        <select id="variante" name="variante"><option>Engel aus Fichte</option><option>Engel aus Lärche</option><option>Personalisierung (Name / Datum)</option><option>Eigene Sonderformen / Wunschmotive</option></select>
+        <select id="variante" name="variante"><option>Engel aus Fichte</option><option>Engel aus Lärche</option><option>Eigene Sonderformen / Wunschmotive</option></select>
+      </div>
+      <div class="feld">
+        <label class="feld-check"><input type="checkbox" id="personalisierung" name="personalisierung"> Mit Personalisierung – Name / Datum (+20 €)</label>
       </div>
       <div class="feld">
         <label for="holz">Holzart / Farbe</label>
@@ -87,6 +90,7 @@
         <a class="btn" id="mailto-btn" href="mailto:artelier@almwirt.at?subject=Anfrage%20Holzschalen">Anfrage per E-Mail öffnen</a>
         <a class="btn btn-linie" href="tel:+436606534223">Anrufen (+43 660 6534223)</a>
       </div>
+      <p class="sekundaer mail-hinweis">Oder direkt per E-Mail an <a href="mailto:artelier@almwirt.at">artelier@almwirt.at</a></p>
     </div>
   </div>
 </section>
@@ -107,7 +111,7 @@
 <footer class="fuss">
   <div class="wrap"><p class="credit">Werkstatt- und Produktfotos: Herzlichen Dank an <a href="https://www.instagram.com/kiss_eszt3r/" target="_blank" rel="noopener noreferrer">@kiss_eszt3r</a></p></div>
   <div class="wrap fuss-innen">
-    <p>© Almwirt Artelier · Martin Köberl · Bad Aussee</p>
+    <p>© Almwirt Artelier · Martin Köberl · Bad Aussee · <a href="mailto:artelier@almwirt.at">artelier@almwirt.at</a></p>
     <nav aria-label="Rechtliches">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
@@ -127,10 +131,12 @@ d.onclose=()=>last&&last.focus()})();
 </script>
 <script>
 (()=>{const b=document.getElementById('mailto-btn'),base=b.getAttribute('href');
-const ids=['variante','holz','wunsch'];
+const ids=['variante','holz','wunsch'],chk=document.getElementById('personalisierung');
 const upd=()=>{const v=ids.map(id=>document.getElementById(id).value);
-b.href=base+'&body='+encodeURIComponent('Variante / Größe: '+v[0]+'\nHolzart / Farbe: '+v[1]+'\nWunschtext, Motiv oder Stückzahl: '+v[2])};
+const pers=chk.checked?'Ja (+20 €)':'Nein';
+b.href=base+'&body='+encodeURIComponent('Variante / Größe: '+v[0]+'\nPersonalisierung: '+pers+'\nHolzart / Farbe: '+v[1]+'\nWunschtext, Motiv oder Stückzahl: '+v[2])};
 ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',upd);el.addEventListener('change',upd)});
+chk.addEventListener('change',upd);
 b.addEventListener('click',upd)})();
 </script>
 </body>
