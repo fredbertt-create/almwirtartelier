@@ -99,7 +99,8 @@ p{margin:0 0 1em;max-width:56ch}
 .hero{padding-block:80px 96px}
 .raster{grid-template-columns:repeat(12,1fr);gap:32px;align-items:center}
 .c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}
-.hero .c5{order:1}.hero .foto{order:2}
+.hero .c5{order:1}.hero .foto,.hero .foto-platzhalter{order:2}
+.weitere{grid-template-columns:1fr 1fr}
 .karten{grid-template-columns:1fr 1fr;gap:28px}
 .kontakt-box{padding:36px}
 .raster-a{grid-template-columns:1fr 1fr}
@@ -112,4 +113,19 @@ p{margin:0 0 1em;max-width:56ch}
 .lupe::backdrop{background:rgba(30,24,19,.78)}
 .lupe img{display:block;max-width:min(918px,calc(88vw - 2px));max-height:calc(82vh - 2px);width:auto;height:auto;object-fit:contain}
 .lupe-zu{position:absolute;top:8px;right:8px;width:36px;height:36px;border:1px solid #D6C8B4;border-radius:2px;background:#F5EFE4;color:#3B2F25;font-size:24px;line-height:1;cursor:pointer}
+.karte-link{margin:14px 20px 0}
+.ausblick .karte-link{margin:14px 0 0}
+.vorbereitung{margin:18px 0 0;color:#5E4F41;border-left:2px solid #C8A27A;padding-left:12px}
+.foto-platzhalter{margin:0;background:#E6DCCB;border:1px solid #D6C8B4;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;aspect-ratio:3/2;color:#5E4F41}
+.foto-platzhalter p{margin:0}
+.preistabelle{width:100%;border-collapse:collapse}
+.preistabelle th,.preistabelle td{border-bottom:1px solid #D6C8B4;padding:10px 8px 10px 0;text-align:left;vertical-align:top}
+.preistabelle th:last-child,.preistabelle td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:#2C5F4A;padding-right:0;padding-left:12px;white-space:nowrap}
+.preishinweis{margin-top:14px;font-size:.9rem}
+.feld{margin:0 0 14px}
+.feld label{display:block;font-weight:500;margin-bottom:4px}
+.feld select,.feld textarea{width:100%;max-width:100%;border:1px solid #8E7F6A;border-radius:2px;background:#F5EFE4;color:#3B2F25;font:inherit;padding:8px 10px}
+.weitere{display:grid;gap:12px;margin-top:20px}
+.weitere a{display:block;background:#FAF6EE;border:1px solid #D6C8B4;padding:14px 16px;text-decoration:none;color:#2C5F4A;font-weight:500}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:520px){.kopf-unter .kopf-innen{height:auto;min-height:56px;padding-block:8px}.kopf-unter .marke{flex-direction:column;align-items:flex-start;gap:2px}.kopf-unter .pension-link{border-left:0;padding-left:0;white-space:normal}}

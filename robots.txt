@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://almwirt-artelier.at/sitemap.xml
